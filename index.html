@@ -957,7 +957,7 @@
       'Infraestrutura & Bônus'
     ];
 
-    const STORAGE_KEY_CATALOG = 'lessa_ti_pdf_catalog_v3';
+    const STORAGE_KEY_CATALOG = 'lessa_ti_pdf_catalog_v4';
     const STORAGE_KEY_NOTES = 'lessa_ti_pdf_notes_v1';
     const STORAGE_KEY_PIX_UNLOCKS = 'lessa_ti_pix_unlocks_v1';
     const STORAGE_KEY_PIX_CONFIG = 'lessa_ti_pix_config_v2';
@@ -1176,97 +1176,28 @@
         return;
       }
 
-      const doc = state.pendingPixTarget.doc;
-      if (doc) {
+      const targetDoc = state.pendingPixTarget.doc;
+      if (targetDoc) {
         if (!Array.isArray(state.pixUnlocks.docIds)) {
           state.pixUnlocks.docIds = [];
         }
-        if (!state.pixUnlocks.docIds.includes(doc.id)) {
-          state.pixUnlocks.docIds.push(doc.id);
+        if (!state.pixUnlocks.docIds.includes(targetDoc.id)) {
+          state.pixUnlocks.docIds.push(targetDoc.id);
         }
-        state.selectedDocId = doc.id;
         savePixUnlocks();
-        closePixModal();
-        renderAll();
-        showBanner(`Pagamento PIX confirmado para "${doc.title}". Leitura e recursos liberados!`, 'success');
-      }
-    }
-
-    function loadState() {
-      const safeCloneDefault = () => JSON.parse(JSON.stringify(DEFAULT_CATALOG));
-
-      try {
-        const savedCatalog = localStorage.getItem(STORAGE_KEY_CATALOG);
-        if (savedCatalog) {
-          const parsed = JSON.parse(savedCatalog);
-          state.catalog = Array.isArray(parsed) && parsed.length > 0 ? parsed : safeCloneDefault();
-        } else {
-          state.catalog = safeCloneDefault();
-        }
-      } catch (err) {
-        state.catalog = safeCloneDefault();
+        state.selectedDocId = targetDoc.id;
       }
 
-      try {
-        const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
-        state.notes = savedNotes ? JSON.parse(savedNotes) : {};
-      } catch (err) {
-        state.notes = {};
-      }
-
-      try {
-        const savedUnlocks = localStorage.getItem(STORAGE_KEY_PIX_UNLOCKS);
-        if (savedUnlocks) {
-          const parsedUnlocks = JSON.parse(savedUnlocks);
-          state.pixUnlocks = {
-            bundleUnlocked: Boolean(parsedUnlocks.bundleUnlocked),
-            docIds: Array.isArray(parsedUnlocks.docIds) ? parsedUnlocks.docIds : []
-          };
-        }
-      } catch (err) {
-        state.pixUnlocks = { bundleUnlocked: false, docIds: [] };
-      }
-
-      try {
-        const savedConfig = localStorage.getItem(STORAGE_KEY_PIX_CONFIG);
-        if (savedConfig) {
-          const parsedCfg = JSON.parse(savedConfig);
-          state.pixConfig = {
-            pixKey: parsedCfg.pixKey || DEFAULT_PIX_CONFIG.pixKey,
-            defaultPrice: Number(parsedCfg.defaultPrice) > 0 ? Number(parsedCfg.defaultPrice) : DEFAULT_PIX_CONFIG.defaultPrice,
-            bundlePrice: Number(parsedCfg.bundlePrice) > 0 ? Number(parsedCfg.bundlePrice) : DEFAULT_PIX_CONFIG.bundlePrice
-          };
-        }
-      } catch (err) {
-        state.pixConfig = { ...DEFAULT_PIX_CONFIG };
-      }
-
-      if (state.catalog.length > 0 && !state.selectedDocId) {
-        state.selectedDocId = state.catalog[0].id;
-      }
+      closePixModal();
+      renderAll();
+      showBanner(`Pagamento PIX confirmado para "${targetDoc ? targetDoc.title : 'item selecionado'}"!`, 'success');
     }
 
     function saveCatalog() {
       try {
         localStorage.setItem(STORAGE_KEY_CATALOG, JSON.stringify(state.catalog));
       } catch (err) {
-        showBanner('Não foi possível salvar alterações do catálogo no navegador.', 'warning');
-      }
-    }
-
-    function savePixUnlocks() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PIX_UNLOCKS, JSON.stringify(state.pixUnlocks));
-      } catch (err) {
-        showBanner('Não foi possível salvar a liberação PIX no navegador.', 'warning');
-      }
-    }
-
-    function savePixConfig() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PIX_CONFIG, JSON.stringify(state.pixConfig));
-      } catch (err) {
-        showBanner('Não foi possível salvar as configurações PIX.', 'warning');
+        // Ignora erro de armazenamento local
       }
     }
 
@@ -1274,75 +1205,130 @@
       try {
         localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(state.notes));
         const indicator = $('noteSavedIndicator');
-        indicator.classList.remove('hidden');
-        clearTimeout(state.noteSaveTimeout);
-        state.noteSaveTimeout = setTimeout(() => {
-          indicator.classList.add('hidden');
-        }, 1800);
+        if (indicator) {
+          indicator.classList.remove('hidden');
+          clearTimeout(state.noteSaveTimeout);
+          state.noteSaveTimeout = setTimeout(() => {
+            indicator.classList.add('hidden');
+          }, 1500);
+        }
       } catch (err) {
-        showBanner('Não foi possível salvar a nota no localStorage.', 'warning');
+        // Ignora erro de armazenamento local
+      }
+    }
+
+    function savePixUnlocks() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PIX_UNLOCKS, JSON.stringify(state.pixUnlocks));
+      } catch (err) {
+        // Ignora erro de armazenamento local
+      }
+    }
+
+    function savePixConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PIX_CONFIG, JSON.stringify(state.pixConfig));
+      } catch (err) {
+        // Ignora erro de armazenamento local
+      }
+    }
+
+    function loadState() {
+      try {
+        const rawCatalog = localStorage.getItem(STORAGE_KEY_CATALOG);
+        if (rawCatalog) {
+          const parsed = JSON.parse(rawCatalog);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.catalog = parsed;
+          } else {
+            state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+          }
+        } else {
+          state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        }
+      } catch (err) {
+        state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      }
+
+      try {
+        const rawNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+        state.notes = rawNotes ? JSON.parse(rawNotes) : {};
+      } catch (err) {
+        state.notes = {};
+      }
+
+      try {
+        const rawUnlocks = localStorage.getItem(STORAGE_KEY_PIX_UNLOCKS);
+        const parsedUnlocks = rawUnlocks ? JSON.parse(rawUnlocks) : null;
+        state.pixUnlocks = {
+          bundleUnlocked: Boolean(parsedUnlocks && parsedUnlocks.bundleUnlocked),
+          docIds: Array.isArray(parsedUnlocks && parsedUnlocks.docIds) ? parsedUnlocks.docIds : []
+        };
+      } catch (err) {
+        state.pixUnlocks = { bundleUnlocked: false, docIds: [] };
+      }
+
+      try {
+        const rawPixCfg = localStorage.getItem(STORAGE_KEY_PIX_CONFIG);
+        const parsedCfg = rawPixCfg ? JSON.parse(rawPixCfg) : null;
+        state.pixConfig = {
+          pixKey: (parsedCfg && parsedCfg.pixKey) || DEFAULT_PIX_CONFIG.pixKey,
+          defaultPrice: Number(parsedCfg && parsedCfg.defaultPrice) > 0 ? Number(parsedCfg.defaultPrice) : DEFAULT_PIX_CONFIG.defaultPrice,
+          bundlePrice: Number(parsedCfg && parsedCfg.bundlePrice) > 0 ? Number(parsedCfg.bundlePrice) : DEFAULT_PIX_CONFIG.bundlePrice
+        };
+      } catch (err) {
+        state.pixConfig = { ...DEFAULT_PIX_CONFIG };
+      }
+
+      if (!state.selectedDocId && state.catalog.length > 0) {
+        state.selectedDocId = state.catalog[0].id;
       }
     }
 
     function getFilteredDocs() {
-      const q = state.searchQuery.trim().toLowerCase();
+      const q = (state.searchQuery || '').trim().toLowerCase();
       return state.catalog.filter((doc) => {
         const matchesCat = state.selectedCategory === 'Todos' || doc.category === state.selectedCategory;
         if (!matchesCat) return false;
         if (!q) return true;
-
-        const haystack = [
-          doc.title,
-          doc.fileName,
-          doc.category,
-          doc.summary,
-          ...(doc.highlights || [])
-        ].join(' ').toLowerCase();
-
+        const haystack = `${doc.title || ''} ${doc.fileName || ''} ${doc.category || ''} ${doc.summary || ''}`.toLowerCase();
         return haystack.includes(q);
       });
     }
 
-    function updateStats(filteredDocs) {
+    function updateStats(filteredDocs = null) {
       const totalDocs = state.catalog.length;
-      const totalPages = state.catalog.reduce((sum, item) => {
-        const p = Number(item.pages);
-        return sum + (Number.isFinite(p) && p > 0 ? p : 0);
-      }, 0);
-
-      $('statTotalDocs').textContent = totalDocs;
-      if ($('statTotalPagesSub')) {
-        $('statTotalPagesSub').textContent = totalPages > 0 ? `${totalPages} páginas catalogadas` : 'Arquivos PDF prontos';
-      }
-      $('statLinkedDocs').textContent = Object.keys(state.linkedFiles).length;
-      const nonEmptyNotes = Object.values(state.notes).filter((v) => typeof v === 'string' && v.trim().length > 0).length;
-      $('statNotesCount').textContent = nonEmptyNotes;
-
+      const totalPages = state.catalog.reduce((acc, d) => acc + (typeof d.pages === 'number' ? d.pages : 0), 0);
+      const linkedCount = Object.keys(state.linkedFiles).length;
+      const notesCount = Object.values(state.notes).filter((v) => typeof v === 'string' && v.trim().length > 0).length;
       const unlockedCount = state.pixUnlocks.bundleUnlocked
-        ? state.catalog.length
-        : state.catalog.filter((d) => isDocUnlocked(d.id)).length;
-      $('statUnlockedDocs').textContent = unlockedCount;
+        ? totalDocs
+        : (Array.isArray(state.pixUnlocks.docIds) ? state.pixUnlocks.docIds.length : 0);
 
-      $('catalogCounterLabel').textContent = `${filteredDocs.length} de ${state.catalog.length} arquivos`;
-      $('bundlePriceLabel').textContent = formatBRL(state.pixConfig.bundlePrice);
+      if ($('statTotalDocs')) $('statTotalDocs').textContent = String(totalDocs);
+      if ($('statTotalPagesSub')) $('statTotalPagesSub').textContent = `${totalPages} páginas no acervo`;
+      if ($('statLinkedDocs')) $('statLinkedDocs').textContent = String(linkedCount);
+      if ($('statNotesCount')) $('statNotesCount').textContent = String(notesCount);
+      if ($('statUnlockedDocs')) $('statUnlockedDocs').textContent = String(unlockedCount);
 
-      const bundleBadge = $('bundleStatusBadge');
-      const bundleBtn = $('btnPayBundlePix');
-      if (state.pixUnlocks.bundleUnlocked) {
-        bundleBadge.textContent = '• Pacote Completo Liberado via PIX';
-        bundleBadge.className = 'text-xs font-bold text-emerald-800';
-        bundleBtn.textContent = 'Pacote Liberado ✓';
-        bundleBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white cursor-default';
-      } else {
-        bundleBadge.textContent = `• ${unlockedCount}/${state.catalog.length} PDFs liberados`;
-        bundleBadge.className = 'text-xs font-semibold text-brand-navy';
-        bundleBtn.textContent = 'Desbloquear Pacote via PIX';
-        bundleBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-navy text-white hover:bg-blue-950 border border-brand-gold transition cursor-pointer shadow-xs';
+      if ($('bundlePriceLabel')) {
+        $('bundlePriceLabel').textContent = formatBRL(state.pixConfig.bundlePrice);
+      }
+      if ($('bundleStatusBadge')) {
+        $('bundleStatusBadge').textContent = state.pixUnlocks.bundleUnlocked
+          ? '• Pacote Completo Liberado'
+          : '• Pagamento Único via PIX';
+      }
+
+      const listForCounter = Array.isArray(filteredDocs) ? filteredDocs : getFilteredDocs();
+      if ($('catalogCounterLabel')) {
+        $('catalogCounterLabel').textContent = `Exibindo ${listForCounter.length} de ${totalDocs} PDFs`;
       }
     }
 
     function renderCategoryButtons() {
       const bar = $('categoryFilterBar');
+      if (!bar) return;
       bar.innerHTML = '';
 
       CATEGORIES.forEach((cat) => {
@@ -1351,11 +1337,12 @@
         btn.type = 'button';
         btn.textContent = cat;
         btn.className = active
-          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-navy text-white shadow-xs transition cursor-pointer'
-          : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition cursor-pointer';
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-navy text-white shadow-xs transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition cursor-pointer';
         btn.addEventListener('click', () => {
           state.selectedCategory = cat;
-          renderAll();
+          renderCategoryButtons();
+          renderCatalog();
         });
         bar.appendChild(btn);
       });
@@ -1363,6 +1350,8 @@
 
     function renderCatalog() {
       const container = $('catalogContainer');
+      if (!container) return;
+
       const filtered = getFilteredDocs();
       updateStats(filtered);
 
@@ -1370,17 +1359,34 @@
         ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 max-h-[820px] overflow-y-auto pr-1'
         : 'flex flex-col gap-2.5 max-h-[820px] overflow-y-auto pr-1';
 
+      container.innerHTML = '';
+
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="rounded-2xl border border-dashed border-blue-200 bg-brand-ice/50 p-6 text-center space-y-2">
-            <p class="text-sm font-semibold text-brand-navy">Nenhum PDF encontrado com esse filtro</p>
-            <p class="text-xs text-slate-600">Tente limpar a busca ou selecionar outra categoria.</p>
+          <div class="rounded-xl border border-blue-200 bg-brand-ice/60 p-5 text-center space-y-2.5">
+            <p class="text-sm font-semibold text-brand-navy">Nenhum PDF encontrado para o filtro atual.</p>
+            <button
+              id="btnClearFiltersEmpty"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-navy text-white hover:bg-blue-950 transition cursor-pointer"
+            >
+              Ver todos os PDFs (Limpar Filtros)
+            </button>
           </div>
         `;
+        const clearBtn = $('btnClearFiltersEmpty');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            state.selectedCategory = 'Todos';
+            state.searchQuery = '';
+            if ($('searchInput')) $('searchInput').value = '';
+            if ($('btnClearSearch')) $('btnClearSearch').classList.add('hidden');
+            renderAll();
+          });
+        }
         return;
       }
 
-      container.innerHTML = '';
       filtered.forEach((doc) => {
         const isSelected = doc.id === state.selectedDocId;
         const unlocked = isDocUnlocked(doc.id);
@@ -1388,14 +1394,8 @@
 
         const card = document.createElement('div');
         card.className = isSelected
-          ? 'rounded-xl border-2 border-brand-navy bg-brand-ice/80 p-3.5 shadow-sm transition cursor-pointer'
-          : 'rounded-xl border border-blue-100 bg-white hover:border-brand-royal hover:bg-brand-ice/40 p-3.5 transition cursor-pointer';
-
-        card.addEventListener('click', () => {
-          state.selectedDocId = doc.id;
-          renderCatalog();
-          renderReader();
-        });
+          ? 'rounded-xl border-2 border-brand-royal bg-brand-ice p-3.5 shadow-sm transition cursor-pointer'
+          : 'rounded-xl border border-blue-100 bg-white hover:border-brand-royal/60 hover:bg-brand-ice/40 p-3.5 transition cursor-pointer';
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
@@ -1417,12 +1417,21 @@
           <p class="text-[11px] font-mono text-slate-500 truncate mt-0.5">
             ${escapeHtml(doc.fileName)}
           </p>
+          <p class="text-[11px] text-slate-600 mt-1">
+            ${doc.pages || 12} pág. • <span class="font-semibold text-brand-royal">Disponível na loja online</span>
+          </p>
           ${state.viewMode === 'grid' ? `
-            <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+            <p class="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
               ${escapeHtml(doc.summary)}
             </p>
           ` : ''}
         `;
+
+        card.addEventListener('click', () => {
+          state.selectedDocId = doc.id;
+          renderCatalog();
+          renderReader();
+        });
 
         container.appendChild(card);
       });
@@ -1430,80 +1439,109 @@
 
     function applyZoomStyle() {
       const wrapper = $('viewerZoomWrapper');
-      wrapper.style.transform = `scale(${state.zoom})`;
-      wrapper.style.width = `${(100 / state.zoom).toFixed(2)}%`;
-      $('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+      const label = $('zoomLabel');
+      if (wrapper) {
+        wrapper.style.transform = `scale(${state.zoom})`;
+        wrapper.style.width = `${(100 / state.zoom).toFixed(2)}%`;
+      }
+      if (label) {
+        label.textContent = `${Math.round(state.zoom * 100)}%`;
+      }
     }
 
     function renderReader() {
-      const doc = state.catalog.find((item) => item.id === state.selectedDocId) || state.catalog[0] || null;
-      const viewport = $('viewerZoomWrapper');
+      const doc = state.catalog.find((d) => d.id === state.selectedDocId) || state.catalog[0] || null;
+      const viewport = $('viewerViewport');
+      const notesArea = $('techNotesArea');
+      const openHostedBtn = $('btnOpenHostedPdf');
 
-      const isSingle = state.readerLayout === 'single';
-      $('btnLayoutSingle').className = isSingle
-        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
-      $('btnLayoutTwoCol').className = !isSingle
-        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
-        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
+      applyZoomStyle();
 
       if (!doc) {
-        $('readerTitle').textContent = 'Nenhum documento selecionado';
+        state.selectedDocId = null;
+        $('readerTitle').textContent = 'Nenhum PDF selecionado';
         $('readerFileName').textContent = '';
-        $('readerCategoryBadge').textContent = 'Acervo';
-        $('readerFileStatus').textContent = 'Vazio';
-        $('techNotesArea').value = '';
-        viewport.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">Adicione ou restaure documentos para visualizar.</div>';
+        $('readerCategoryBadge').textContent = 'Sem categoria';
+        $('readerFileStatus').textContent = 'Sem arquivo';
+        if (openHostedBtn) {
+          openHostedBtn.href = '#';
+          openHostedBtn.classList.add('opacity-50', 'pointer-events-none');
+        }
+        notesArea.value = '';
+        viewport.innerHTML = `
+          <div class="rounded-xl border border-blue-200 bg-white p-6 text-center text-sm text-slate-600">
+            Selecione ou adicione um documento PDF para visualizar.
+          </div>
+        `;
         return;
       }
 
       state.selectedDocId = doc.id;
       const unlocked = isDocUnlocked(doc.id);
-      const linkedUrl = state.linkedFiles[doc.id];
+      const priceLabel = formatBRL(getDocPrice(doc));
       const hostedPdfUrl = `pdfs_personalizados/${encodeURIComponent(doc.fileName)}`;
-      const activePdfUrl = linkedUrl || hostedPdfUrl;
+      const localLinkedUrl = state.linkedFiles[doc.id] || null;
+      const activePdfUrl = localLinkedUrl || hostedPdfUrl;
 
       $('readerTitle').textContent = doc.title;
-      $('readerFileName').textContent = `pdfs_personalizados/${doc.fileName}`;
+      $('readerFileName').textContent = `Arquivo: ${doc.fileName} • ${doc.pages || 12} páginas`;
       $('readerCategoryBadge').textContent = doc.category;
-      $('readerFileStatus').textContent = !unlocked
-        ? `Bloqueado • PIX ${formatBRL(getDocPrice(doc))}`
-        : (linkedUrl ? 'Liberado PIX • PDF Local Carregado' : 'Liberado PIX • Arquivo Online Pronto');
+      $('readerFileStatus').textContent = unlocked
+        ? (localLinkedUrl ? 'Liberado • PDF Local Vinculado' : 'Liberado • PDF Online (pdfs_personalizados/)')
+        : `Bloqueado • PIX ${priceLabel}`;
 
-      const hostedBtn = $('btnOpenHostedPdf');
-      if (hostedBtn) {
-        hostedBtn.href = unlocked ? hostedPdfUrl : '#';
-        hostedBtn.classList.toggle('opacity-50', !unlocked);
-        hostedBtn.classList.toggle('pointer-events-none', !unlocked);
+      if (openHostedBtn) {
+        if (unlocked) {
+          openHostedBtn.href = activePdfUrl;
+          openHostedBtn.classList.remove('opacity-50', 'pointer-events-none');
+        } else {
+          openHostedBtn.href = '#';
+          openHostedBtn.classList.add('opacity-50', 'pointer-events-none');
+        }
       }
 
-      $('techNotesArea').value = unlocked ? (state.notes[doc.id] || '') : '';
-      $('techNotesArea').disabled = !unlocked;
+      notesArea.value = state.notes[doc.id] || '';
+
+      $('btnLayoutSingle').className = state.readerLayout === 'single'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
+
+      $('btnLayoutTwoCol').className = state.readerLayout === 'two-col'
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
 
       if (!unlocked) {
-        const highlightsList = (doc.highlights || [])
+        const highlightsLocked = (doc.highlights || [])
           .map((h) => `<li class="flex items-start gap-2 text-xs text-slate-700"><span class="text-brand-gold font-bold mt-0.5">▪</span><span>${escapeHtml(h)}</span></li>`)
           .join('');
 
         viewport.innerHTML = `
-          <div class="rounded-2xl border border-brand-gold bg-white p-5 sm:p-6 shadow-xs space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-blue-100 pb-3.5">
+          <div class="rounded-2xl border-2 border-brand-gold bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-3">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-goldLight text-brand-navy border border-brand-gold/60">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-goldLight text-brand-navy border border-brand-gold/60">
                   Conteúdo Protegido via PIX
                 </span>
-                <h4 class="text-base sm:text-lg font-bold text-brand-navy mt-1.5">${escapeHtml(doc.title)}</h4>
-                <p class="text-xs text-slate-500 font-mono">${escapeHtml(doc.fileName)} • ${doc.pages || 12} páginas</p>
+                <h4 class="text-base sm:text-lg font-bold text-brand-navy mt-1.5">
+                  ${escapeHtml(doc.title)}
+                </h4>
               </div>
               <div class="text-right">
-                <span class="text-xs text-slate-500 block">Valor unitário</span>
-                <strong class="text-lg font-bold text-brand-navy">${formatBRL(getDocPrice(doc))}</strong>
+                <span class="text-[11px] text-slate-500 block">Valor Individual</span>
+                <span class="text-lg font-bold text-brand-navy">${priceLabel}</span>
               </div>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(doc.summary)}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              ${escapeHtml(doc.summary)}
+            </p>
 
-            ${highlightsList ? `<ul class="space-y-1.5 bg-brand-ice/60 rounded-xl p-3.5 border border-blue-100">${highlightsList}</ul>` : ''}
+            ${highlightsLocked ? `
+              <div class="rounded-xl bg-brand-ice/70 border border-blue-100 p-3.5">
+                <div class="text-xs font-bold text-brand-navy mb-1.5">O que você encontra neste material:</div>
+                <ul class="space-y-1">${highlightsLocked}</ul>
+              </div>
+            ` : ''}
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button
@@ -1511,19 +1549,19 @@
                 onclick="window.__openDocPix('${doc.id}')"
                 class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-navy text-white hover:bg-blue-950 border border-brand-gold transition cursor-pointer shadow-xs"
               >
-                Liberar Este PDF via PIX (${formatBRL(getDocPrice(doc))})
+                Liberar Este PDF via PIX (${priceLabel})
               </button>
               <button
                 type="button"
                 onclick="window.__openBundlePix()"
-                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-goldLight text-brand-navy hover:bg-amber-100 border border-brand-gold transition cursor-pointer"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-goldLight text-brand-navy hover:bg-amber-100 border border-brand-gold transition cursor-pointer"
               >
-                Desbloquear Pacote Completo (${formatBRL(state.pixConfig.bundlePrice)})
+                Pacote Completo (${formatBRL(state.pixConfig.bundlePrice)})
               </button>
               <button
                 type="button"
                 onclick="window.__copyDocSaleLink('${doc.id}')"
-                class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white text-brand-navy hover:bg-blue-50 border border-blue-200 transition cursor-pointer"
+                class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white text-brand-royal hover:bg-brand-ice border border-blue-200 transition cursor-pointer"
               >
                 Copiar Link de Venda
               </button>
@@ -1533,40 +1571,12 @@
         return;
       }
 
-      if (linkedUrl) {
-        if (state.readerLayout === 'two-col') {
-          viewport.innerHTML = `
-            <div class="pdf-two-column-grid min-h-[440px]">
-              <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs flex flex-col">
-                <div class="px-3 py-1.5 bg-brand-ice border-b border-blue-100 text-[11px] font-bold text-brand-navy">
-                  Coluna / Folha Esquerda — ${escapeHtml(doc.fileName)} (Protegido)
-                </div>
-                <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full flex-1 min-h-[390px]" title="Visualizador PDF Esquerda"></iframe>
-              </div>
-              <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs flex flex-col">
-                <div class="px-3 py-1.5 bg-brand-ice border-b border-blue-100 text-[11px] font-bold text-brand-navy">
-                  Coluna / Folha Direita — Leitura Comparada (Protegido)
-                </div>
-                <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full flex-1 min-h-[390px]" title="Visualizador PDF Direita"></iframe>
-              </div>
-            </div>
-          `;
-        } else {
-          viewport.innerHTML = `
-            <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs">
-              <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full h-[450px]" title="Visualizador PDF"></iframe>
-            </div>
-          `;
-        }
-        return;
-      }
-
       if (window.location.protocol.startsWith('http')) {
         if (state.readerLayout === 'two-col') {
           viewport.innerHTML = `
             <div class="space-y-2.5">
               <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-950">
-                <span><strong>Acesso liberado!</strong> Carregando <code>${escapeHtml(doc.fileName)}</code> direto do acervo online.</span>
+                <span><strong>Acesso liberado!</strong> Carregando <code>${escapeHtml(doc.fileName)}</code> de <code>pdfs_personalizados/</code>.</span>
                 <a href="${hostedPdfUrl}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-brand-navy">Abrir PDF em Nova Aba</a>
               </div>
               <div class="pdf-two-column-grid min-h-[440px]">
@@ -1589,7 +1599,7 @@
           viewport.innerHTML = `
             <div class="space-y-2.5">
               <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-950">
-                <span><strong>Acesso liberado!</strong> Exibindo <code>${escapeHtml(doc.fileName)}</code> direto de <code>pdfs_personalizados/</code>.</span>
+                <span><strong>Acesso liberado!</strong> Exibindo <code>${escapeHtml(doc.fileName)}</code> de <code>pdfs_personalizados/</code>.</span>
                 <a href="${hostedPdfUrl}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-brand-navy">Abrir PDF em Nova Aba</a>
               </div>
               <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs">
