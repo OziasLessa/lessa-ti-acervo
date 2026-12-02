@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessa TI — Acervo de PDFs Personalizados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B3D91',
+              royal: '#1D4ED8',
+              gold: '#C5A059',
+              goldLight: '#FBF7EE',
+              ice: '#F4F8FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .gold-accent-line {
+      background: linear-gradient(90deg, #0B3D91 0%, #C5A059 50%, #1D4ED8 100%);
+      height: 3px;
+    }
+    .pdf-two-column-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      height: 100%;
+    }
+    @media (max-width: 768px) {
+      .pdf-two-column-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .protected-content {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+    /* Fallback visual de app caso o CDN do Tailwind demore ou seja bloqueado */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .border { border: 1px solid #DBEAFE; }
+    .bg-white { background-color: #FFFFFF; }
+    .text-brand-navy { color: #0B3D91; }
+    .bg-brand-navy { background-color: #0B3D91; color: #FFFFFF; }
+    .bg-brand-royal { background-color: #1D4ED8; color: #FFFFFF; }
+    .bg-brand-ice { background-color: #F4F8FF; }
+    .bg-brand-goldLight { background-color: #FBF7EE; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+  <!-- Barra superior azul e dourada da Lessa TI -->
+  <div class="gold-accent-line w-full"></div>
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-blue-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-brand-navy tracking-tight">
+                Lessa TI — Acervo de PDFs Personalizados
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-goldLight text-brand-navy border border-brand-gold/60">
+                Pasta: pdfs_personalizados • Máx. 10 MB/arquivo
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Ozias Lessa • CNPJ 67.734.167/0001-57 • Rio das Ostras - RJ
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnOpenAddModal"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition cursor-pointer"
+          >
+            <span>+ Novo PDF</span>
+          </button>
+
+          <label
+            for="bulkPdfInput"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-brand-royal text-white hover:bg-brand-navy transition cursor-pointer shadow-sm"
+            title="Selecione um ou vários arquivos PDF da pasta pdfs_personalizados"
+          >
+            <span>Vincular PDFs Locais</span>
+            <input id="bulkPdfInput" type="file" accept="application/pdf" multiple class="hidden" />
+          </label>
+
+          <a
+            href="https://wa.me/5522992310977?text=Ol%C3%A1%20Ozias%20Lessa%2C%20vim%20pelo%20Acervo%20de%20PDFs%20Personalizados%20da%20Lessa%20TI."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-navy text-white hover:bg-blue-950 border border-brand-gold transition shadow-sm"
+          >
+            <span>WhatsApp Suporte</span>
+          </a>
+
+          <button
+            id="btnOpenPixConfig"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-goldLight text-brand-navy hover:bg-amber-100 border border-brand-gold transition cursor-pointer"
+            title="Configurar chave PIX e preços do vendedor"
+          >
+            <span>Config. PIX</span>
+          </button>
+
+          <button
+            id="btnCopyStoreLink"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer shadow-sm"
+            title="Copiar link direto da vitrine de vendas para divulgar"
+          >
+            <span>Link da Loja</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner de aviso -->
+  <div id="statusBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+    <div id="statusBannerInner" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-sm">
+      <span id="statusBannerText"></span>
+      <button id="btnCloseBanner" type="button" class="text-xs font-semibold underline cursor-pointer">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Área principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-blue-100 bg-brand-ice p-3.5">
+        <div class="text-xs font-medium text-brand-royal">Total no Catálogo</div>
+        <div id="statTotalDocs" class="text-2xl font-bold text-brand-navy mt-0.5">0</div>
+        <div id="statTotalPagesSub" class="text-[11px] text-slate-600 mt-0.5">0 páginas no acervo</div>
+      </div>
+      <div class="rounded-xl border border-blue-100 bg-brand-ice p-3.5">
+        <div class="text-xs font-medium text-brand-royal">PDFs Vinculados (Sessão)</div>
+        <div id="statLinkedDocs" class="text-2xl font-bold text-brand-navy mt-0.5">0</div>
+      </div>
+      <div class="rounded-xl border border-brand-gold/50 bg-brand-goldLight p-3.5">
+        <div class="text-xs font-semibold text-brand-navy">Notas Salvas</div>
+        <div id="statNotesCount" class="text-2xl font-bold text-brand-navy mt-0.5">0</div>
+      </div>
+      <div class="rounded-xl border border-blue-100 bg-brand-ice p-3.5">
+        <div class="text-xs font-medium text-brand-royal">PDFs Liberados (PIX)</div>
+        <div id="statUnlockedDocs" class="text-2xl font-bold text-brand-navy mt-0.5">0</div>
+      </div>
+    </section>
+
+    <!-- Faixa do Pacote Completo PIX -->
+    <section class="rounded-2xl border border-brand-gold bg-brand-goldLight/75 p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-navy text-white">
+            Pacote Completo — Todos os PDFs
+          </span>
+          <span id="bundleStatusBadge" class="text-xs font-semibold text-brand-navy"></span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700">
+          Desbloqueie de uma só vez todos os PDFs personalizados (capa, sumário, paginação e contracapa, até 10 MB por arquivo) da pasta <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">pdfs_personalizados</code> com pagamento único via PIX.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span id="bundlePriceLabel" class="text-base font-bold text-brand-navy bg-white px-3 py-1.5 rounded-xl border border-brand-gold/70">
+          R$ 49,90
+        </span>
+        <button
+          id="btnPayBundlePix"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-navy text-white hover:bg-blue-950 border border-brand-gold transition cursor-pointer shadow-xs"
+        >
+          Desbloquear Pacote via PIX
+        </button>
+        <button
+          id="btnCopyBundleSaleLink"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-navy hover:bg-amber-50 border border-brand-gold transition cursor-pointer"
+          title="Copiar link direto de venda do Pacote Completo"
+        >
+          Copiar Link de Venda
+        </button>
+      </div>
+    </section>
+
+    <!-- Busca e Filtros -->
+    <section class="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm space-y-3.5">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div class="relative flex-1">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar por nome do arquivo, tópico, Mikrotik, fibra óptica, Linux, Windows, CFTV, elétrica..."
+            class="w-full rounded-xl border border-blue-200 bg-brand-ice/60 focus:bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-royal"
+          />
+          <button
+            id="btnClearSearch"
+            type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-royal hover:text-brand-navy cursor-pointer"
+          >
+            Limpar
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-xl border border-blue-200 p-1 bg-brand-ice">
+            <button
+              id="btnViewGrid"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-navy text-white transition cursor-pointer"
+            >
+              Grade
+            </button>
+            <button
+              id="btnViewList"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-white transition cursor-pointer"
+            >
+              Lista
+            </button>
+          </div>
+
+          <button
+            id="btnResetCatalog"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer"
+            title="Restaurar catálogo completo da pasta pdfs_personalizados"
+          >
+            Restaurar Padrão
+          </button>
+        </div>
+      </div>
+
+      <div id="categoryFilterBar" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Catálogo + Visualizador -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <div class="xl:col-span-5 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-brand-navy">
+            Arquivos em pdfs_personalizados
+          </h2>
+          <span id="catalogCounterLabel" class="text-xs text-slate-500"></span>
+        </div>
+
+        <div id="catalogContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 max-h-[820px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="xl:col-span-7 rounded-2xl border border-blue-200 bg-white shadow-sm overflow-hidden">
+        <div class="bg-brand-ice border-b border-blue-100 px-4 py-3 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="readerCategoryBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-brand-navy text-white">
+                  Categoria
+                </span>
+                <span id="readerFileStatus" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-brand-goldLight text-brand-navy border border-brand-gold/60">
+                  Modo Simulação / Resumo
+                </span>
+              </div>
+              <h3 id="readerTitle" class="text-base sm:text-lg font-bold text-brand-navy mt-1">
+                Selecione um PDF para visualizar
+              </h3>
+              <p id="readerFileName" class="text-xs font-mono text-slate-500"></p>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <a
+                id="btnOpenHostedPdf"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition"
+                title="Abrir o arquivo da pasta pdfs_personalizados no repositório/site"
+              >
+                Abrir da Pasta
+              </a>
+              <label
+                for="singlePdfInput"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-navy hover:bg-blue-50 border border-blue-200 transition cursor-pointer"
+              >
+                Abrir PDF Local
+                <input id="singlePdfInput" type="file" accept="application/pdf" class="hidden" />
+              </label>
+              <button
+                id="btnDeleteDoc"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
+                title="Remover item do catálogo"
+              >
+                Remover
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-blue-100/80">
+            <div class="inline-flex rounded-lg border border-blue-200 bg-white p-0.5">
+              <button
+                id="btnLayoutSingle"
+                type="button"
+                class="px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer"
+              >
+                Página Única
+              </button>
+              <button
+                id="btnLayoutTwoCol"
+                type="button"
+                class="px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer"
+              >
+                2 Colunas
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-medium text-slate-600 mr-1">Zoom:</span>
+              <button id="btnZoomOut" type="button" class="w-7 h-7 rounded-lg border border-blue-200 bg-white text-brand-navy font-bold text-xs hover:bg-brand-ice cursor-pointer">-</button>
+              <span id="zoomLabel" class="text-xs font-semibold text-brand-navy min-w-[44px] text-center">100%</span>
+              <button id="btnZoomIn" type="button" class="w-7 h-7 rounded-lg border border-blue-200 bg-white text-brand-navy font-bold text-xs hover:bg-brand-ice cursor-pointer">+</button>
+              <button id="btnZoomReset" type="button" class="px-2 py-1 rounded-lg border border-blue-200 bg-white text-xs text-slate-600 hover:bg-brand-ice cursor-pointer">100%</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="viewerViewport" class="bg-slate-100/80 p-3 sm:p-4 min-h-[420px] max-h-[540px] overflow-auto">
+          <div id="viewerZoomWrapper" class="protected-content origin-top-left transition-transform duration-150" style="transform: scale(1); width: 100%;"></div>
+        </div>
+
+        <div class="border-t border-blue-100 bg-white p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="techNotesArea" class="text-xs font-bold uppercase tracking-wider text-brand-navy">
+              Notas Rápidas do Técnico (Salvas Automaticamente)
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="noteSavedIndicator" class="text-xs text-emerald-700 font-medium hidden">Salvo no navegador</span>
+              <button
+                id="btnCopyNotes"
+                type="button"
+                class="text-xs font-semibold text-brand-royal hover:text-brand-navy underline cursor-pointer"
+              >
+                Copiar Notas
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="techNotesArea"
+            rows="3"
+            placeholder="Registre observações de campo, comandos testados, parâmetros de rede, observações para clientes ou ajustes de layout..."
+            class="w-full rounded-xl border border-blue-200 bg-brand-ice/40 focus:bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-royal"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-blue-100 bg-brand-ice/70 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-700">
+      <div>
+        <div class="font-bold text-brand-navy text-sm">Lessa TI — Soluções Integradas &amp; Consultoria Multidisciplinar</div>
+        <div class="mt-0.5">
+          Responsável: <strong>Ozias Lessa</strong> • CNPJ: <strong>67.734.167/0001-57</strong> • Rio das Ostras - RJ
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>E-mail: <a href="mailto:oziaslessa@gmail.com" class="font-semibold text-brand-royal hover:underline">oziaslessa@gmail.com</a></span>
+        <span>WhatsApp: <a href="https://wa.me/5522992310977" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-royal hover:underline">+55 (22) 99231-0977</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Adicionar Novo PDF -->
+  <div id="addDocModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-blue-200 max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-blue-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-brand-navy">Adicionar Novo PDF ao Acervo</h3>
+          <p class="text-xs text-slate-500">Cadastre um documento de <code>pdfs_personalizados</code></p>
+        </div>
+        <button id="btnCloseAddModal" type="button" class="text-slate-500 hover:text-slate-900 font-bold text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form id="addDocForm" class="space-y-3">
+        <div>
+          <label for="newDocTitle" class="block text-xs font-semibold text-brand-navy mb-1">Título do Material</label>
+          <input id="newDocTitle" type="text" required placeholder="Ex.: Guia Prático de VLANs e Firewall" class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newDocFile" class="block text-xs font-semibold text-brand-navy mb-1">Nome do Arquivo (.pdf)</label>
+            <input id="newDocFile" type="text" required placeholder="guia_vlans_firewall.pdf" class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+          </div>
+          <div>
+            <label for="newDocCategory" class="block text-xs font-semibold text-brand-navy mb-1">Categoria</label>
+            <select id="newDocCategory" class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
+              <option value="Redes & Telecom">Redes & Telecom</option>
+              <option value="Diagnóstico & Field Service">Diagnóstico & Field Service</option>
+              <option value="Linux & Windows">Linux & Windows</option>
+              <option value="Infraestrutura & Bônus">Infraestrutura & Bônus</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="newDocSummary" class="block text-xs font-semibold text-brand-navy mb-1">Resumo Técnico</label>
+          <textarea id="newDocSummary" rows="3" required placeholder="Descreva o conteúdo e aplicação prática deste PDF..." class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelAddModal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-navy text-white hover:bg-blue-950 cursor-pointer">Salvar no Acervo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Pagamento via PIX -->
+  <div id="pixModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-brand-gold max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-blue-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-navy text-white">
+            Pagamento via PIX • Liberação Imediata
+          </span>
+          <h3 id="pixModalTitle" class="text-lg font-bold text-brand-navy mt-1.5">Pagar via PIX</h3>
+          <p id="pixModalSubtitle" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <button id="btnClosePixModal" type="button" class="text-slate-500 hover:text-slate-900 font-bold text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-brand-ice rounded-xl p-3.5 border border-blue-100 text-xs">
+        <div>
+          <span class="text-slate-500 block">Valor a Pagar</span>
+          <strong id="pixAmountDisplay" class="text-base text-brand-navy">R$ 0,00</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">Chave PIX Destino</span>
+          <strong id="pixKeyDisplay" class="text-brand-royal break-all">+5522992310977</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">ID do Pedido</span>
+          <strong id="pixOrderIdDisplay" class="font-mono text-brand-navy">LTI-000000</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+        <div class="sm:col-span-5 flex flex-col items-center justify-center rounded-xl border border-blue-200 bg-white p-3.5">
+          <div id="pixQrGrid" class="grid grid-cols-9 gap-0.5 p-2 bg-white border border-slate-200 rounded-lg" aria-label="QR Code PIX"></div>
+          <span class="text-[11px] font-medium text-slate-500 mt-2 text-center">
+            Escaneie com o app do seu banco
+          </span>
+        </div>
+
+        <div class="sm:col-span-7 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="pixPayloadText" class="text-xs font-bold uppercase tracking-wider text-brand-navy">
+              PIX Copia e Cola (EMV)
+            </label>
+            <button
+              id="btnCopyPixCode"
+              type="button"
+              class="text-xs font-bold text-brand-royal hover:text-brand-navy underline cursor-pointer"
+            >
+              Copiar Código PIX
+            </button>
+          </div>
+          <textarea
+            id="pixPayloadText"
+            rows="4"
+            readonly
+            class="w-full rounded-xl border border-blue-200 bg-brand-ice/70 p-2.5 text-[11px] font-mono text-slate-800 focus:outline-none"
+          ></textarea>
+          <p class="text-[11px] text-slate-500">
+            Recebedor: <strong>Ozias Lessa (Lessa TI)</strong> • Rio das Ostras - RJ
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-blue-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnCancelPixModal"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
+          >
+            Voltar
+          </button>
+          <a
+            id="btnSendReceiptWhatsApp"
+            href="https://wa.me/5522992310977"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition"
+          >
+            Enviar Comprovante no WhatsApp
+          </a>
+        </div>
+        <button
+          id="btnConfirmPixPayment"
+          type="button"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer shadow-sm"
+        >
+          Confirmar Pagamento PIX e Liberar Conteúdo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configuração PIX do Vendedor -->
+  <div id="pixConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-blue-200 max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-blue-100 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-brand-navy">Configuração de Pagamento PIX (Vendedor)</h3>
+          <p class="text-xs text-slate-500">Ajuste chave PIX, valor unitário padrão, preço do pacote completo ou bloqueios</p>
+        </div>
+        <button id="btnClosePixConfig" type="button" class="text-slate-500 hover:text-slate-900 font-bold text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form id="pixConfigForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-brand-navy mb-1">Chave PIX da Lessa TI</label>
+          <input id="cfgPixKey" type="text" required class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-brand-navy mb-1">Preço Padrão por PDF (R$)</label>
+            <input id="cfgDefaultPrice" type="number" step="0.01" min="1" required class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-brand-navy mb-1">Preço do Pacote Completo (R$)</label>
+            <input id="cfgBundlePrice" type="number" step="0.01" min="1" required class="w-full rounded-xl border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-brand-goldLight/60 p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-brand-navy">
+            <strong>Controle de Acesso:</strong> Revogar liberações PIX salvas neste navegador para testar o bloqueio.
+          </div>
+          <button
+            id="btnRevokeAllPix"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-700 text-white cursor-pointer"
+          >
+            Bloquear Todos Novamente
+          </button>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelPixConfig" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-navy text-white hover:bg-blue-950 cursor-pointer">Salvar Configurações PIX</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CATALOG = [
+      {
+        id: 'guia-principal-150-fluxos',
+        title: 'Guia Principal: 150 Fluxos Visuais de Diagnóstico',
+        fileName: 'Guia-principal-150-fluxos-visuais-de-diagnostico.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 154,
+        summary: 'Biblioteca central de fluxos visuais de diagnóstico para resolução metódica de problemas técnicos em TI e redes.',
+        highlights: ['150 fluxos passo a passo', 'Redução do tempo médio de resolução (MTTR)', 'Consulta rápida durante atendimentos']
+      },
+      {
+        id: '150-guias-fibra-optica',
+        title: '150 Guias Visuais de Fibra Óptica',
+        fileName: '150 guias visuais fibra optica.PDF',
+        category: 'Redes & Telecom',
+        pages: 152,
+        summary: 'Compêndio visual com procedimentos, conectores, fusão, atenuação, limpeza óptica e boas práticas em redes FTTH/backbone.',
+        highlights: ['Inspeção e limpeza de conectores/ferrules', 'Leitura de potência óptica e perdas', 'Cuidados com curvatura e emendas']
+      },
+      {
+        id: '50-guias-mikrotik-v7',
+        title: '50 Guias Visuais MikroTik RouterOS v7',
+        fileName: '50_guias_visuais_mikrotik_routeros_v7_otimizado.PDF',
+        category: 'Redes & Telecom',
+        pages: 54,
+        summary: 'Referência visual para configuração, roteamento, firewall, NAT, VLANs, bridge e diagnóstico em RouterOS v7.',
+        highlights: ['Rotas, regras de firewall e NAT', 'Segmentação com VLANs e bridges', 'Boas práticas de estabilidade e acesso']
+      },
+      {
+        id: 'bonus-1-30-fluxos',
+        title: '30 Fluxos Extras e Casos Raros',
+        fileName: '01-bonus-1-30-fluxos-extras-casos-raros.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 34,
+        summary: 'Fluxogramas de decisão para falhas intermitentes, loops silenciosos, anomalias de autenticação e cenários atípicos em campo.',
+        highlights: ['Árvores de decisão para casos atípicos', 'Isolamento de falhas intermitentes', 'Critérios de escalonamento técnico']
+      },
+      {
+        id: 'bonus-2-indice-sintomas',
+        title: 'Índice Rápido de Sintomas',
+        fileName: '02-bonus-2-indice-rapido-de-sintomas.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 18,
+        summary: 'Tabela de consulta rápida relacionando sintomas observados pelo usuário ou monitorados na rede às causas prováveis.',
+        highlights: ['Mapeamento sintoma → causa raiz', 'Atalhos para atendimento ágil', 'Referência para suporte N1/N2']
+      },
+      {
+        id: 'bonus-3-primeiros-5-min',
+        title: 'Checklist dos Primeiros 5 Minutos',
+        fileName: '03-bonus-3-checklist-dos-primeiros-5-minutos.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 12,
+        summary: 'Sequência inicial de verificação em incidentes críticos para evitar retrabalho e identificar impactos imediatos.',
+        highlights: ['Triagem inicial de conectividade e energia', 'Checagem de links e alertas críticos', 'Padronização de abertura de chamado']
+      },
+      {
+        id: 'comandos-windows',
+        title: 'Guia Rápido de Comandos do Windows',
+        fileName: '04-bonus-4-guia-rapido-de-comandos-do-windows.pdf',
+        category: 'Linux & Windows',
+        pages: 22,
+        summary: 'Comandos essenciais de rede, DNS, rotas, adaptadores e diagnóstico no prompt/PowerShell para estações e servidores Windows.',
+        highlights: ['ipconfig, netsh, tracert, nslookup e route', 'Diagnóstico rápido de pilha TCP/IP', 'Verificação de serviços e portas']
+      },
+      {
+        id: 'checklist-antes-formatar',
+        title: 'Checklist Antes de Formatar',
+        fileName: '05-bonus-5-checklist-antes-de-formatar.pdf',
+        category: 'Linux & Windows',
+        pages: 14,
+        summary: 'Validações obrigatórias de backup, licenças, perfis, certificados e configurações antes de reinstalar ou formatar um sistema.',
+        highlights: ['Prevenção de perda de dados críticos', 'Inventário de programas e acessos', 'Pós-formatação e validação final']
+      },
+      {
+        id: 'evidencias-encerrar-diagnostico',
+        title: 'Guia de Evidências para Encerrar Diagnóstico',
+        fileName: '06-bonus-6-guia-de-evidencias-para-encerrar-o-diagnostico.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 16,
+        summary: 'Boas práticas para registrar medições, prints, logs e testes finais antes de encerrar uma ordem de serviço ou consultoria.',
+        highlights: ['Comprovação objetiva da solução', 'Redução de reabertura de chamados', 'Comunicação clara com o cliente']
+      },
+      {
+        id: 'glossario-siglas-telecom',
+        title: 'Glossário Visual de Siglas e Termos de Telecom',
+        fileName: 'bônus 1 - glossário visual de siglas e termos de telecom.PDF',
+        category: 'Redes & Telecom',
+        pages: 28,
+        summary: 'Definições diretas e visuais de acrônimos e conceitos de redes, transmissão, óptica, IP e telefonia/telecomunicações.',
+        highlights: ['Consulta rápida de siglas técnicas', 'Padronização de linguagem em equipe', 'Apoio didático e comercial']
+      },
+      {
+        id: 'plano-estudos-30-dias',
+        title: 'Plano de Estudos de Redes e Fibra em 30 Dias',
+        fileName: 'bônus 2 - plano de estudos de redes e fibra em 30 dias.PDF',
+        category: 'Infraestrutura & Bônus',
+        pages: 30,
+        summary: 'Cronograma estruturado de 4 semanas combinando fundamentos de redes, protocolos, fibra óptica e prática laboratorial.',
+        highlights: ['Metas diárias e semanais organizadas', 'Equilíbrio entre teoria e prática', 'Ideal para formação e capacitação']
+      },
+      {
+        id: 'kit-visual-tecnico-iniciante',
+        title: 'Kit Visual do Técnico Iniciante',
+        fileName: 'bônus 3 - kit visual do técnico iniciante.PDF',
+        category: 'Infraestrutura & Bônus',
+        pages: 26,
+        summary: 'Guia introdutório com ferramentas essenciais, postura em campo, segurança básica e fundamentos de infraestrutura.',
+        highlights: ['Ferramental e organização de maleta', 'Rotina segura em visitas técnicas', 'Fundamentos para quem está começando']
+      },
+      {
+        id: 'guia-cftv',
+        title: 'Guia de CFTV e Videomonitoramento',
+        fileName: 'Guia cftv.PDF',
+        category: 'Redes & Telecom',
+        pages: 38,
+        summary: 'Orientações de planejamento, posicionamento de câmeras, cabeamento/PoE, armazenamento e confiabilidade em CFTV.',
+        highlights: ['Cobertura visual e ângulos', 'Infraestrutura de rede e alimentação', 'Prevenção de pontos cegos e falhas']
+      },
+      {
+        id: 'diagnostico-rapido-telecom',
+        title: 'Guia de Diagnóstico Rápido Telecom',
+        fileName: 'Guia Diagnostico Rapido Telecom.PDF',
+        category: 'Redes & Telecom',
+        pages: 32,
+        summary: 'Roteiro objetivo para localizar quedas de enlace, degradação de sinal, latência e falhas de provedor/transporte.',
+        highlights: ['Isolamento rápido de trechos', 'Testes de latência, perda e throughput', 'Registro estruturado de ocorrências']
+      },
+      {
+        id: 'comandos-inventario-rede',
+        title: 'Guia de Comandos e Inventário de Rede',
+        fileName: 'Guia_Comandos_Inventario_Rede.pdf',
+        category: 'Redes & Telecom',
+        pages: 24,
+        summary: 'Levantamento de ativos, endereçamento, topologia e comandos úteis para mapear e auditar ambientes de rede.',
+        highlights: ['Padronização de inventário técnico', 'Mapeamento de hosts, IPs e portas', 'Base para documentação e consultoria']
+      },
+      {
+        id: 'otimizacao-desempenho-rede',
+        title: 'Guia de Otimização de Desempenho de Rede',
+        fileName: 'Guia_Otimizacao_Desempenho_Rede.pdf',
+        category: 'Redes & Telecom',
+        pages: 29,
+        summary: 'Estratégias para reduzir gargalos, melhorar latência e estabilidade, organizar banda e elevar a qualidade da conexão.',
+        highlights: ['Identificação de gargalos de tráfego', 'Ajustes de estabilidade e qualidade', 'Recomendações para ambientes corporativos']
+      },
+      {
+        id: 'monitoramento-otimizacao-linux',
+        title: 'Monitoramento e Otimização Linux',
+        fileName: 'Monitoramento_Otimizacao_Linux.pdf',
+        category: 'Linux & Windows',
+        pages: 36,
+        summary: 'Monitoramento de CPU, memória, disco, rede e processos em servidores e ambientes Linux com foco em performance.',
+        highlights: ['Análise de carga, I/O e memória', 'Diagnóstico de serviços e sockets', 'Boas práticas de administração Linux']
+      },
+      {
+        id: 'apostila-projetos-eletricos',
+        title: 'Apostila de Projetos Elétricos e Infraestrutura',
+        fileName: 'Apostila-Projetos-Eletricos-Pirelli.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 64,
+        price: 12.90,
+        summary: 'Material complementar de dimensionamento, simbologia e fundamentos elétricos aplicáveis à infraestrutura predial e de TI.',
+        highlights: ['Dimensionamento e proteção de circuitos', 'Integração elétrica com infraestrutura', 'Referência técnica multidisciplinar']
+      },
+      {
+        id: 'bonus-3-quanto-cobrar-servicos-eletricos',
+        title: 'Guia: Quanto Cobrar por Serviços Elétricos',
+        fileName: 'Bonus 3 Guia_Quanto_Cobrar_por_Servicos_Eletricos.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 19,
+        price: 9.90,
+        summary: 'Critérios práticos de precificação, composição de custos e formação de orçamento para serviços técnicos.',
+        highlights: ['Composição de mão de obra e deslocamento', 'Evita prejuízo em orçamentos fechados', 'Modelo de apresentação de proposta']
+      },
+      {
+        id: 'bonus-4-manual-seguranca-checklist',
+        title: 'Manual de Segurança e Checklist de Instalação',
+        fileName: 'Bonus 4 Manual_de_Seguranca_e_Checklist_de_Instalacao.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 25,
+        price: 9.90,
+        summary: 'Procedimentos de segurança operacional, EPIs e conferência pré e pós-instalação em campo.',
+        highlights: ['Prevenção de acidentes e danos em ativos', 'Checklist de entrega técnica', 'Padronização de boas práticas']
+      },
+      {
+        id: 'bonus-1-planilha-orcamento-eletrico',
+        title: 'Planilha e Guia de Orçamento Elétrico',
+        fileName: 'bonus_1_planilha_de_orcamento_eletrico.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 16,
+        price: 9.90,
+        summary: 'Estrutura de levantamento de materiais, quantitativos e custos diretos para elaboração de orçamentos.',
+        highlights: ['Levantamento ordenado de insumos', 'Clareza na margem do serviço', 'Agilidade no fechamento com clientes']
+      },
+      {
+        id: 'como-fazer-projeto-eletrico-residencial',
+        title: 'Como Fazer Passo a Passo um Projeto Elétrico Residencial',
+        fileName: 'Como-Fazer-Passo-a-Passo-Um-Projeto-Eletrico-Residencial.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 42,
+        price: 12.90,
+        summary: 'Roteiro didático das etapas de planejamento, divisão de circuitos e organização de projetos residenciais.',
+        highlights: ['Sequência lógica de elaboração', 'Previsão de cargas e pontos', 'Guia prático para execução']
+      },
+      {
+        id: 'curso-rapido-eletrica-residencial',
+        title: 'Curso Rápido de Elétrica Residencial',
+        fileName: 'Curso_Rapido_de_Eletrica_Residencial.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 48,
+        price: 12.90,
+        summary: 'Conceitos essenciais de tensão, corrente, disjuntores, DR, DPS e aterramento aplicados à rotina residencial.',
+        highlights: ['Fundamentos diretos ao ponto', 'Dispositivos de proteção e segurança', 'Aplicação prática em instalações']
+      },
+      {
+        id: 'guia-quadros-eletricos-ilustrado',
+        title: 'Guia de Quadros Elétricos Ilustrado',
+        fileName: 'Guia-Quadros-Eletricos-Ilustrado.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 35,
+        price: 11.90,
+        summary: 'Visualização clara de barramentos, organização interna de quadros, identificação de circuitos e manutenção.',
+        highlights: ['Organização limpa de barramentos e cabos', 'Identificação de circuitos e proteções', 'Facilita manutenção preventiva']
+      },
+      {
+        id: 'otimizacao-desempenho-rede-v1',
+        title: 'Guia de Otimização de Desempenho de Rede (Edição 1)',
+        fileName: 'Guia_Otimizacao_Desempenho_Rede (1).pdf',
+        category: 'Redes & Telecom',
+        pages: 29,
+        price: 11.90,
+        summary: 'Versão de consulta para diagnóstico de latência, contenção de banda e estabilidade em redes locais e WAN.',
+        highlights: ['Análise de gargalos e latência', 'Melhoria de estabilidade operacional', 'Checklist de validação de rede']
+      },
+      {
+        id: 'introducao-eletrica-residencial-10p',
+        title: 'Introdução à Elétrica Residencial (10 Páginas)',
+        fileName: 'Introducao_a_Eletrica_Residencial_10_paginas.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 10,
+        price: 7.90,
+        summary: 'Resumo executivo em 10 páginas com os conceitos fundamentais de instalações elétricas residenciais.',
+        highlights: ['Leitura rápida e objetiva', 'Conceitos essenciais para iniciantes', 'Ótimo ponto de partida']
+      },
+      {
+        id: 'manual-eletricista-vol2-50-projetos',
+        title: 'Manual do Eletricista Vol. 2 — 50 Projetos',
+        fileName: 'Manual-Eletricista-Vol2-50-Projetos.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 56,
+        price: 14.90,
+        summary: 'Coletânea com 50 cenários e projetos práticos para consulta rápida em instalações e reformas.',
+        highlights: ['50 casos práticos catalogados', 'Referência rápida para orçamento e obra', 'Complemento técnico de campo']
+      },
+      {
+        id: 'manual-eletricista-vol3-apartamentos-ac',
+        title: 'Manual do Eletricista Vol. 3 — Apartamentos e Ar-Condicionado',
+        fileName: 'Manual-Eletricista-Vol3-Apartamentos-Ar-Condicionado.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 44,
+        price: 14.90,
+        summary: 'Orientações específicas para circuitos dedicados, climatização/ar-condicionado e demandas de apartamentos.',
+        highlights: ['Circuitos dedicados para climatização', 'Cuidados em instalações em apartamento', 'Prevenção de sobrecarga']
+      },
+      {
+        id: 'manual-pratico-eletricista-50-projetos',
+        title: 'Manual Prático do Eletricista Residencial — 50 Projetos',
+        fileName: 'Manual-Pratico-Eletricista-Residencial 50 projetos.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 52,
+        price: 14.90,
+        summary: 'Guia prático de 50 projetos residenciais com foco em clareza de execução e boas práticas técnicas.',
+        highlights: ['50 modelos aplicados ao dia a dia', 'Foco em execução segura', 'Consulta rápida em projetos residenciais']
+      },
+      {
+        id: 'passo-a-passo-projeto-eletrico',
+        title: 'Passo a Passo: Entendendo um Projeto de Elétrica Residencial',
+        fileName: 'Passo-a-Passo-Entendendo-Um-Projeto-de-Eletrica-Residencial.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 31,
+        price: 10.90,
+        summary: 'Explicação descomplicada sobre leitura, interpretação e aplicação de plantas e projetos elétricos.',
+        highlights: ['Leitura clara de simbologia e plantas', 'Conexão entre projeto e execução', 'Ideal para técnicos e clientes']
+      },
+      {
+        id: 'projetos-eletrica-residencial-iniciantes',
+        title: 'Projetos de Elétrica Residencial para Iniciantes',
+        fileName: 'projetos_eletrica_residencial_iniciantes.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 27,
+        price: 9.90,
+        summary: 'Exemplos iniciais e orientações fundamentais para quem está começando a estruturar projetos elétricos.',
+        highlights: ['Linguagem acessível e didática', 'Base para primeiros projetos', 'Boas práticas essenciais']
+      },
+      {
+        id: 'questoes-reforco-rapido',
+        title: 'Questões para Reforço Rápido',
+        fileName: 'Questões para Reforço Rápido.PDF',
+        category: 'Diagnóstico & Field Service',
+        pages: 20,
+        price: 9.90,
+        summary: 'Exercícios e perguntas objetivas para revisar conceitos-chave, fixar procedimentos e testar agilidade.',
+        highlights: ['Revisão rápida de conceitos críticos', 'Autoavaliação prática', 'Apoio a estudos e treinamentos']
+      },
+      {
+        id: 'treinamento-eletricista-residencial',
+        title: 'Treinamento de Eletricista Residencial',
+        fileName: 'Treinamento-Eletricista-residencial.pdf',
+        category: 'Infraestrutura & Bônus',
+        pages: 46,
+        price: 12.90,
+        summary: 'Material de treinamento estruturado com fundamentos, segurança, procedimentos e boas práticas operacionais.',
+        highlights: ['Trilha estruturada de capacitação', 'Segurança e qualidade na execução', 'Referência para formação contínua']
+      },
+      {
+        id: 'fluxo-001-sem-internet-geral',
+        title: 'Fluxo 001: Diagnóstico Geral Sem Internet',
+        fileName: '001-sem-internet-geral.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 4,
+        price: 7.90,
+        summary: 'Fluxograma de atendimento rápido para cenários em que o usuário ou setor relata ausência total de acesso à internet.',
+        highlights: ['Verificação de link físico e gateway', 'Teste de DNS externo e conectividade', 'Encaminhamento objetivo da falha']
+      },
+      {
+        id: 'fluxo-002-internet-lenta-intermitente',
+        title: 'Fluxo 002: Internet Lenta ou Intermitente',
+        fileName: '002-internet-lenta-ou-intermitente.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 4,
+        price: 7.90,
+        summary: 'Roteiro visual para isolar perda de pacotes, saturação de banda, interferência Wi-Fi ou degradação de rota.',
+        highlights: ['Diagnóstico de latência e jitter', 'Identificação de gargalos locais ou WAN', 'Validação de estabilidade contínua']
+      },
+      {
+        id: 'fluxo-003-wifi-conecta-sem-navegar',
+        title: 'Fluxo 003: Wi-Fi Conecta mas Não Navega',
+        fileName: '003-wifi-conecta-sem-navegar.pdf',
+        category: 'Diagnóstico & Field Service',
+        pages: 4,
+        price: 7.90,
+        summary: 'Fluxo prático para resolver associação sem fio com falha de IP, rota padrão, portal cativo ou resolução DNS.',
+        highlights: ['Checagem de DHCP, IP e gateway', 'Teste de resolução de nomes (DNS)', 'Isolamento entre AP e roteador']
+      }
+    ];
+
+    const CATEGORIES = [
+      'Todos',
+      'Redes & Telecom',
+      'Diagnóstico & Field Service',
+      'Linux & Windows',
+      'Infraestrutura & Bônus'
+    ];
+
+    const STORAGE_KEY_CATALOG = 'lessa_ti_pdf_catalog_v3';
+    const STORAGE_KEY_NOTES = 'lessa_ti_pdf_notes_v1';
+    const STORAGE_KEY_PIX_UNLOCKS = 'lessa_ti_pix_unlocks_v1';
+    const STORAGE_KEY_PIX_CONFIG = 'lessa_ti_pix_config_v2';
+
+    const DEFAULT_PIX_CONFIG = {
+      pixKey: '+5522992310977',
+      defaultPrice: 12.90,
+      bundlePrice: 49.90
+    };
+
+    const state = {
+      catalog: [],
+      notes: {},
+      linkedFiles: {},
+      pixUnlocks: { bundleUnlocked: false, docIds: [] },
+      pixConfig: { ...DEFAULT_PIX_CONFIG },
+      pendingPixTarget: null,
+      selectedCategory: 'Todos',
+      searchQuery: '',
+      viewMode: 'grid',
+      readerLayout: 'single',
+      zoom: 1,
+      selectedDocId: null,
+      noteSaveTimeout: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let bannerTimeout = null;
+
+    function hideBanner() {
+      const banner = $('statusBanner');
+      if (banner) {
+        banner.classList.add('hidden');
+      }
+      clearTimeout(bannerTimeout);
+    }
+
+    function showBanner(message, type = 'info') {
+      const banner = $('statusBanner');
+      const inner = $('statusBannerInner');
+      const text = $('statusBannerText');
+      if (!banner || !inner || !text) return;
+
+      const styles = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        warning: 'bg-amber-50 border-amber-300 text-amber-950',
+        info: 'bg-brand-ice border-blue-200 text-brand-navy'
+      };
+
+      inner.className = `flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-sm font-medium ${styles[type] || styles.info}`;
+      text.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(() => {
+        hideBanner();
+      }, 4500);
+    }
+
+    function formatBRL(value) {
+      const num = Number(value) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function isDocUnlocked(docId) {
+      if (!docId) return false;
+      if (state.pixUnlocks.bundleUnlocked) return true;
+      return Array.isArray(state.pixUnlocks.docIds) && state.pixUnlocks.docIds.includes(docId);
+    }
+
+    function getDocPrice(doc) {
+      if (doc && typeof doc.price === 'number' && !Number.isNaN(doc.price) && doc.price > 0) {
+        return doc.price;
+      }
+      return Number(state.pixConfig.defaultPrice) || 12.90;
+    }
+
+    function normalizePixKeyForEmv(rawKey) {
+      const s = String(rawKey || '+5522992310977').trim();
+      if (!s.includes('@') && !s.startsWith('+')) {
+        const digits = s.replace(/\D/g, '');
+        if (digits.length === 10 || digits.length === 11) {
+          return `+55${digits}`;
+        }
+        if ((digits.length === 12 || digits.length === 13) && digits.startsWith('55')) {
+          return `+${digits}`;
+        }
+      }
+      return s;
+    }
+
+    function buildPixCopiaECola(pixKey, merchantName, city, amount, txid) {
+      const tlv = (id, val) => {
+        const s = String(val ?? '');
+        const len = String(s.length).padStart(2, '0');
+        return `${id}${len}${s}`;
+      };
+
+      const cleanKey = normalizePixKeyForEmv(pixKey);
+      const cleanName = String(merchantName || 'LESSA TI').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 25).padEnd(8, ' ') || 'LESSA TI';
+      const cleanCity = String(city || 'RIO DAS OSTRAS').toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 15) || 'RIO DAS OSTRAS';
+      const cleanTxid = String(txid || 'LESSATI').replace(/[^A-Za-z0-9]/g, '').slice(0, 20) || 'LESSATI';
+      const formattedAmount = (Number(amount) || 0).toFixed(2);
+
+      const gui = tlv('00', 'br.gov.bcb.pix');
+      const keyField = tlv('01', cleanKey);
+      const merchantAccountInfo = tlv('26', `${gui}${keyField}`);
+      const additionalData = tlv('62', tlv('05', cleanTxid));
+
+      const payloadWithoutCrc =
+        tlv('00', '01') +
+        tlv('01', '12') +
+        merchantAccountInfo +
+        tlv('52', '0000') +
+        tlv('53', '986') +
+        tlv('54', formattedAmount) +
+        tlv('58', 'BR') +
+        tlv('59', cleanName) +
+        tlv('60', cleanCity) +
+        additionalData +
+        '6304';
+
+      let crc = 0xFFFF;
+      for (let i = 0; i < payloadWithoutCrc.length; i++) {
+        crc ^= payloadWithoutCrc.charCodeAt(i) << 8;
+        for (let bit = 0; bit < 8; bit++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      const crcHex = crc.toString(16).toUpperCase().padStart(4, '0');
+      return `${payloadWithoutCrc}${crcHex}`;
+    }
+
+    function renderPixQrMatrix(seedText) {
+      const grid = $('pixQrGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const size = 9;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const isFinderCorner =
+            (r < 2 && c < 2) ||
+            (r < 2 && c >= size - 2) ||
+            (r >= size - 2 && c < 2);
+
+          hash = (Math.imul(hash ^ (r * 31 + c * 17), 1103515245) + 12345) & 0x7fffffff;
+          const dark = isFinderCorner ? true : (hash % 3 !== 0);
+
+          const cell = document.createElement('div');
+          cell.className = `w-3 h-3 rounded-[1px] ${dark ? 'bg-brand-navy' : 'bg-blue-50'}`;
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    function openPixModal(target) {
+      state.pendingPixTarget = target;
+      const isBundle = target.type === 'bundle';
+      const title = isBundle
+        ? 'Pacote Completo — Todos os PDFs Personalizados (Lessa TI)'
+        : target.doc.title;
+      const subtitle = isBundle
+        ? 'Liberação vitalícia neste navegador para todo o catálogo de PDFs personalizados'
+        : `Arquivo: ${target.doc.fileName} • Categoria: ${target.doc.category}`;
+
+      const payload = buildPixCopiaECola(
+        state.pixConfig.pixKey,
+        'LESSA TI OZIAS LESSA',
+        'RIO DAS OSTRAS',
+        target.amount,
+        target.orderId
+      );
+
+      $('pixModalTitle').textContent = `PIX — ${title}`;
+      $('pixModalSubtitle').textContent = subtitle;
+      $('pixAmountDisplay').textContent = formatBRL(target.amount);
+      $('pixKeyDisplay').textContent = normalizePixKeyForEmv(state.pixConfig.pixKey);
+      $('pixOrderIdDisplay').textContent = target.orderId;
+      $('pixPayloadText').value = payload;
+
+      const receiptLink = $('btnSendReceiptWhatsApp');
+      if (receiptLink) {
+        const msg = `Olá Ozias Lessa, realizei o pagamento PIX (${formatBRL(target.amount)}) ref. ao pedido ${target.orderId}: ${title}.`;
+        receiptLink.href = `https://wa.me/5522992310977?text=${encodeURIComponent(msg)}`;
+      }
+
+      renderPixQrMatrix(payload);
+      $('pixModal').classList.remove('hidden');
+    }
+
+    function closePixModal() {
+      $('pixModal').classList.add('hidden');
+      state.pendingPixTarget = null;
+    }
+
+    function confirmPendingPixPayment() {
+      if (!state.pendingPixTarget) return;
+
+      if (state.pendingPixTarget.type === 'bundle') {
+        state.pixUnlocks.bundleUnlocked = true;
+        savePixUnlocks();
+        closePixModal();
+        renderAll();
+        showBanner('Pagamento PIX confirmado! Todo o acervo de PDFs personalizados foi liberado neste navegador.', 'success');
+        return;
+      }
+
+      const doc = state.pendingPixTarget.doc;
+      if (doc) {
+        if (!Array.isArray(state.pixUnlocks.docIds)) {
+          state.pixUnlocks.docIds = [];
+        }
+        if (!state.pixUnlocks.docIds.includes(doc.id)) {
+          state.pixUnlocks.docIds.push(doc.id);
+        }
+        state.selectedDocId = doc.id;
+        savePixUnlocks();
+        closePixModal();
+        renderAll();
+        showBanner(`Pagamento PIX confirmado para "${doc.title}". Leitura e recursos liberados!`, 'success');
+      }
+    }
+
+    function loadState() {
+      const safeCloneDefault = () => JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+
+      try {
+        const savedCatalog = localStorage.getItem(STORAGE_KEY_CATALOG);
+        if (savedCatalog) {
+          const parsed = JSON.parse(savedCatalog);
+          state.catalog = Array.isArray(parsed) && parsed.length > 0 ? parsed : safeCloneDefault();
+        } else {
+          state.catalog = safeCloneDefault();
+        }
+      } catch (err) {
+        state.catalog = safeCloneDefault();
+      }
+
+      try {
+        const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+        state.notes = savedNotes ? JSON.parse(savedNotes) : {};
+      } catch (err) {
+        state.notes = {};
+      }
+
+      try {
+        const savedUnlocks = localStorage.getItem(STORAGE_KEY_PIX_UNLOCKS);
+        if (savedUnlocks) {
+          const parsedUnlocks = JSON.parse(savedUnlocks);
+          state.pixUnlocks = {
+            bundleUnlocked: Boolean(parsedUnlocks.bundleUnlocked),
+            docIds: Array.isArray(parsedUnlocks.docIds) ? parsedUnlocks.docIds : []
+          };
+        }
+      } catch (err) {
+        state.pixUnlocks = { bundleUnlocked: false, docIds: [] };
+      }
+
+      try {
+        const savedConfig = localStorage.getItem(STORAGE_KEY_PIX_CONFIG);
+        if (savedConfig) {
+          const parsedCfg = JSON.parse(savedConfig);
+          state.pixConfig = {
+            pixKey: parsedCfg.pixKey || DEFAULT_PIX_CONFIG.pixKey,
+            defaultPrice: Number(parsedCfg.defaultPrice) > 0 ? Number(parsedCfg.defaultPrice) : DEFAULT_PIX_CONFIG.defaultPrice,
+            bundlePrice: Number(parsedCfg.bundlePrice) > 0 ? Number(parsedCfg.bundlePrice) : DEFAULT_PIX_CONFIG.bundlePrice
+          };
+        }
+      } catch (err) {
+        state.pixConfig = { ...DEFAULT_PIX_CONFIG };
+      }
+
+      if (state.catalog.length > 0 && !state.selectedDocId) {
+        state.selectedDocId = state.catalog[0].id;
+      }
+    }
+
+    function saveCatalog() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CATALOG, JSON.stringify(state.catalog));
+      } catch (err) {
+        showBanner('Não foi possível salvar alterações do catálogo no navegador.', 'warning');
+      }
+    }
+
+    function savePixUnlocks() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PIX_UNLOCKS, JSON.stringify(state.pixUnlocks));
+      } catch (err) {
+        showBanner('Não foi possível salvar a liberação PIX no navegador.', 'warning');
+      }
+    }
+
+    function savePixConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PIX_CONFIG, JSON.stringify(state.pixConfig));
+      } catch (err) {
+        showBanner('Não foi possível salvar as configurações PIX.', 'warning');
+      }
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(state.notes));
+        const indicator = $('noteSavedIndicator');
+        indicator.classList.remove('hidden');
+        clearTimeout(state.noteSaveTimeout);
+        state.noteSaveTimeout = setTimeout(() => {
+          indicator.classList.add('hidden');
+        }, 1800);
+      } catch (err) {
+        showBanner('Não foi possível salvar a nota no localStorage.', 'warning');
+      }
+    }
+
+    function getFilteredDocs() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.catalog.filter((doc) => {
+        const matchesCat = state.selectedCategory === 'Todos' || doc.category === state.selectedCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+
+        const haystack = [
+          doc.title,
+          doc.fileName,
+          doc.category,
+          doc.summary,
+          ...(doc.highlights || [])
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function updateStats(filteredDocs) {
+      const totalDocs = state.catalog.length;
+      const totalPages = state.catalog.reduce((sum, item) => {
+        const p = Number(item.pages);
+        return sum + (Number.isFinite(p) && p > 0 ? p : 0);
+      }, 0);
+
+      $('statTotalDocs').textContent = totalDocs;
+      if ($('statTotalPagesSub')) {
+        $('statTotalPagesSub').textContent = totalPages > 0 ? `${totalPages} páginas catalogadas` : 'Arquivos PDF prontos';
+      }
+      $('statLinkedDocs').textContent = Object.keys(state.linkedFiles).length;
+      const nonEmptyNotes = Object.values(state.notes).filter((v) => typeof v === 'string' && v.trim().length > 0).length;
+      $('statNotesCount').textContent = nonEmptyNotes;
+
+      const unlockedCount = state.pixUnlocks.bundleUnlocked
+        ? state.catalog.length
+        : state.catalog.filter((d) => isDocUnlocked(d.id)).length;
+      $('statUnlockedDocs').textContent = unlockedCount;
+
+      $('catalogCounterLabel').textContent = `${filteredDocs.length} de ${state.catalog.length} arquivos`;
+      $('bundlePriceLabel').textContent = formatBRL(state.pixConfig.bundlePrice);
+
+      const bundleBadge = $('bundleStatusBadge');
+      const bundleBtn = $('btnPayBundlePix');
+      if (state.pixUnlocks.bundleUnlocked) {
+        bundleBadge.textContent = '• Pacote Completo Liberado via PIX';
+        bundleBadge.className = 'text-xs font-bold text-emerald-800';
+        bundleBtn.textContent = 'Pacote Liberado ✓';
+        bundleBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white cursor-default';
+      } else {
+        bundleBadge.textContent = `• ${unlockedCount}/${state.catalog.length} PDFs liberados`;
+        bundleBadge.className = 'text-xs font-semibold text-brand-navy';
+        bundleBtn.textContent = 'Desbloquear Pacote via PIX';
+        bundleBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-navy text-white hover:bg-blue-950 border border-brand-gold transition cursor-pointer shadow-xs';
+      }
+    }
+
+    function renderCategoryButtons() {
+      const bar = $('categoryFilterBar');
+      bar.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const active = state.selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = active
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-navy text-white shadow-xs transition cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-ice text-brand-navy hover:bg-blue-100 border border-blue-200 transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          state.selectedCategory = cat;
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const container = $('catalogContainer');
+      const filtered = getFilteredDocs();
+      updateStats(filtered);
+
+      container.className = state.viewMode === 'grid'
+        ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 max-h-[820px] overflow-y-auto pr-1'
+        : 'flex flex-col gap-2.5 max-h-[820px] overflow-y-auto pr-1';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-blue-200 bg-brand-ice/50 p-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-brand-navy">Nenhum PDF encontrado com esse filtro</p>
+            <p class="text-xs text-slate-600">Tente limpar a busca ou selecionar outra categoria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      filtered.forEach((doc) => {
+        const isSelected = doc.id === state.selectedDocId;
+        const unlocked = isDocUnlocked(doc.id);
+        const priceLabel = formatBRL(getDocPrice(doc));
+
+        const card = document.createElement('div');
+        card.className = isSelected
+          ? 'rounded-xl border-2 border-brand-navy bg-brand-ice/80 p-3.5 shadow-sm transition cursor-pointer'
+          : 'rounded-xl border border-blue-100 bg-white hover:border-brand-royal hover:bg-brand-ice/40 p-3.5 transition cursor-pointer';
+
+        card.addEventListener('click', () => {
+          state.selectedDocId = doc.id;
+          renderCatalog();
+          renderReader();
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white text-brand-royal border border-blue-200">
+              ${escapeHtml(doc.category)}
+            </span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${
+              unlocked
+                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                : 'bg-brand-goldLight text-brand-navy border border-brand-gold/60'
+            }">
+              ${unlocked ? 'Liberado PIX' : `PIX ${priceLabel}`}
+            </span>
+          </div>
+
+          <h3 class="text-sm font-bold text-brand-navy mt-2 leading-snug">
+            ${escapeHtml(doc.title)}
+          </h3>
+          <p class="text-[11px] font-mono text-slate-500 truncate mt-0.5">
+            ${escapeHtml(doc.fileName)}
+          </p>
+          ${state.viewMode === 'grid' ? `
+            <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+              ${escapeHtml(doc.summary)}
+            </p>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function applyZoomStyle() {
+      const wrapper = $('viewerZoomWrapper');
+      wrapper.style.transform = `scale(${state.zoom})`;
+      wrapper.style.width = `${(100 / state.zoom).toFixed(2)}%`;
+      $('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    function renderReader() {
+      const doc = state.catalog.find((item) => item.id === state.selectedDocId) || state.catalog[0] || null;
+      const viewport = $('viewerZoomWrapper');
+
+      const isSingle = state.readerLayout === 'single';
+      $('btnLayoutSingle').className = isSingle
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
+      $('btnLayoutTwoCol').className = !isSingle
+        ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-royal text-white transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-brand-navy hover:bg-brand-ice transition cursor-pointer';
+
+      if (!doc) {
+        $('readerTitle').textContent = 'Nenhum documento selecionado';
+        $('readerFileName').textContent = '';
+        $('readerCategoryBadge').textContent = 'Acervo';
+        $('readerFileStatus').textContent = 'Vazio';
+        $('techNotesArea').value = '';
+        viewport.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">Adicione ou restaure documentos para visualizar.</div>';
+        return;
+      }
+
+      state.selectedDocId = doc.id;
+      const unlocked = isDocUnlocked(doc.id);
+      const linkedUrl = state.linkedFiles[doc.id];
+
+      $('readerTitle').textContent = doc.title;
+      $('readerFileName').textContent = `pdfs_personalizados\\${doc.fileName}`;
+      $('readerCategoryBadge').textContent = doc.category;
+      $('readerFileStatus').textContent = !unlocked
+        ? `Bloqueado • PIX ${formatBRL(getDocPrice(doc))}`
+        : (linkedUrl ? 'Liberado PIX • PDF Local Carregado' : 'Liberado PIX • Modo Leitura');
+
+      const hostedBtn = $('btnOpenHostedPdf');
+      if (hostedBtn) {
+        const safePath = `pdfs_personalizados/${encodeURIComponent(doc.fileName)}`;
+        hostedBtn.href = unlocked ? safePath : '#';
+        hostedBtn.classList.toggle('opacity-50', !unlocked);
+        hostedBtn.classList.toggle('pointer-events-none', !unlocked);
+      }
+
+      $('techNotesArea').value = unlocked ? (state.notes[doc.id] || '') : '';
+      $('techNotesArea').disabled = !unlocked;
+      $('singlePdfInput').disabled = !unlocked;
+      applyZoomStyle();
+
+      if (!unlocked) {
+        const docPrice = getDocPrice(doc);
+        viewport.innerHTML = `
+          <div class="rounded-2xl border-2 border-brand-gold bg-white p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-brand-navy text-white">
+                Conteúdo Protegido — Pagamento via PIX
+              </span>
+              <span class="text-lg font-bold text-brand-navy">${formatBRL(docPrice)}</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-brand-royal">${escapeHtml(doc.category)} • ${doc.pages || 12} páginas</div>
+              <h4 class="text-lg font-bold text-brand-navy">${escapeHtml(doc.title)}</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(doc.summary)}</p>
+            </div>
+
+            <div class="rounded-xl border border-blue-100 bg-brand-ice/70 p-3.5 text-xs text-brand-navy space-y-1">
+              <div class="font-bold">Após a confirmação do PIX você acessa:</div>
+              <div>• Material padronizado com capa, sumário, numeração de páginas e contracapa (≤ 10 MB)</div>
+              <div>• Visualização completa (1 coluna ou 2 colunas com zoom)</div>
+              <div>• Carregamento do arquivo .PDF local da pasta <code>pdfs_personalizados</code></div>
+              <div>• Anotações técnicas persistentes para este documento</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="window.__openDocPix('${escapeHtml(doc.id)}')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-navy hover:bg-blue-950 text-white border border-brand-gold transition cursor-pointer shadow-xs"
+              >
+                Pagar via PIX (${formatBRL(docPrice)})
+              </button>
+              <button
+                type="button"
+                onclick="window.__copyDocSaleLink('${escapeHtml(doc.id)}')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-brand-ice text-brand-navy border border-blue-200 transition cursor-pointer"
+              >
+                Copiar Link de Venda
+              </button>
+              <button
+                type="button"
+                onclick="window.__openBundlePix()"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-goldLight hover:bg-amber-100 text-brand-navy border border-brand-gold transition cursor-pointer"
+              >
+                Pacote Completo (${formatBRL(state.pixConfig.bundlePrice)})
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (linkedUrl) {
+        if (state.readerLayout === 'two-col') {
+          viewport.innerHTML = `
+            <div class="pdf-two-column-grid min-h-[440px]">
+              <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs flex flex-col">
+                <div class="px-3 py-1.5 bg-brand-ice border-b border-blue-100 text-[11px] font-bold text-brand-navy">
+                  Coluna / Folha Esquerda — ${escapeHtml(doc.fileName)} (Protegido)
+                </div>
+                <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full flex-1 min-h-[390px]" title="Visualizador PDF Esquerda"></iframe>
+              </div>
+              <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs flex flex-col">
+                <div class="px-3 py-1.5 bg-brand-ice border-b border-blue-100 text-[11px] font-bold text-brand-navy">
+                  Coluna / Folha Direita — Leitura Comparada (Protegido)
+                </div>
+                <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full flex-1 min-h-[390px]" title="Visualizador PDF Direita"></iframe>
+              </div>
+            </div>
+          `;
+        } else {
+          viewport.innerHTML = `
+            <div class="rounded-xl border border-blue-200 bg-white overflow-hidden shadow-xs">
+              <iframe src="${linkedUrl}#toolbar=0&navpanes=0&scrollbar=0" class="w-full h-[450px]" title="Visualizador PDF"></iframe>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const highlightsList = (doc.highlights || [])
+        .map((h) => `<li class="flex items-start gap-2 text-xs text-slate-700"><span class="text-brand-gold font-bold mt-0.5">▪</span><span>${escapeHtml(h)}</span></li>`)
+        .join('');
+
+      const sheetHtml = `
+        <article class="rounded-xl border border-blue-200 bg-white p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-royal">
+                Identidade Visual Lessa TI — Fundo Branco • Destaques Azuis &amp; Dourados
+              </span>
+              <h4 class="text-base font-bold text-brand-navy mt-0.5">${escapeHtml(doc.title)}</h4>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-ice text-brand-navy border border-blue-200">
+              ${doc.pages || 12} páginas
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ${escapeHtml(doc.summary)}
+          </p>
+
+          <div class="rounded-xl border border-blue-100 bg-brand-ice/60 p-3.5 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-brand-navy">
+              Tópicos Principais do Material
+            </div>
+            <ul class="space-y-1.5">
+              ${highlightsList}
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-brand-gold/60 bg-brand-goldLight p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-brand-navy">
+              <strong>Quer abrir o arquivo PDF real agora?</strong> Clique em <em>Abrir PDF Local</em> acima ou em <em>Vincular PDFs Locais</em> no topo para carregar os arquivos da sua pasta <code>pdfs_personalizados</code>.
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (state.readerLayout === 'two-col') {
+        viewport.innerHTML = `
+          <div class="pdf-two-column-grid">
+            <div>${sheetHtml}</div>
+            <div>
+              <article class="rounded-xl border border-blue-200 bg-white p-5 shadow-xs space-y-3 h-full">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-royal border-b border-blue-100 pb-2">
+                  Visão em 2 Colunas — Checklist de Aplicação Prática
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  No modo de <strong>2 colunas</strong>, você pode acompanhar o material lado a lado com suas anotações técnicas, comandos e procedimentos de campo.
+                </p>
+                <div class="rounded-lg border border-blue-100 bg-brand-ice p-3 text-xs text-brand-navy space-y-1">
+                  <div class="font-bold">Dados Institucionais — Lessa TI</div>
+                  <div>Ozias Lessa • CNPJ 67.734.167/0001-57</div>
+                  <div>oziaslessa@gmail.com • +55 (22) 99231-0977</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
+      } else {
+        viewport.innerHTML = sheetHtml;
+      }
+    }
+
+    function matchFileToDoc(fileName) {
+      const normalized = fileName.trim().toLowerCase();
+      let match = state.catalog.find((d) => d.fileName.toLowerCase() === normalized);
+      if (match) return match;
+
+      const base = normalized.replace(/\.pdf$/i, '');
+      match = state.catalog.find((d) => {
+        const dBase = d.fileName.toLowerCase().replace(/\.pdf$/i, '');
+        return dBase.includes(base) || base.includes(dBase);
+      });
+      return match || null;
+    }
+
+    function handleFilesSelection(fileList, targetSingleDocId = null) {
+      if (!fileList || fileList.length === 0) return;
+
+      if (targetSingleDocId && !isDocUnlocked(targetSingleDocId)) {
+        const targetDoc = state.catalog.find((d) => d.id === targetSingleDocId);
+        if (targetDoc) {
+          openPixModal({
+            type: 'doc',
+            doc: targetDoc,
+            amount: getDocPrice(targetDoc),
+            orderId: 'LTI-' + Math.floor(100000 + Math.random() * 900000)
+          });
+        }
+        showBanner('Confirme o pagamento via PIX para abrir o PDF local deste documento.', 'warning');
+        return;
+      }
+
+      let linkedCount = 0;
+      let createdCount = 0;
+      let lastDocId = targetSingleDocId;
+
+      Array.from(fileList).forEach((file) => {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          return;
+        }
+
+        const url = URL.createObjectURL(file);
+
+        if (targetSingleDocId) {
+          const doc = state.catalog.find((d) => d.id === targetSingleDocId);
+          if (doc) {
+            if (state.linkedFiles[doc.id]) {
+              URL.revokeObjectURL(state.linkedFiles[doc.id]);
+            }
+            state.linkedFiles[doc.id] = url;
+            linkedCount++;
+            lastDocId = doc.id;
+          }
+          return;
+        }
+
+        const matched = matchFileToDoc(file.name);
+        if (matched) {
+          if (state.linkedFiles[matched.id]) {
+            URL.revokeObjectURL(state.linkedFiles[matched.id]);
+          }
+          state.linkedFiles[matched.id] = url;
+          linkedCount++;
+          lastDocId = matched.id;
+        } else {
+          const newId = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+          const cleanTitle = file.name
+            .replace(/\.pdf$/i, '')
+            .replace(/[_-]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          const newDoc = {
+            id: newId,
+            title: cleanTitle || file.name,
+            fileName: file.name,
+            category: state.selectedCategory === 'Todos' ? 'Redes & Telecom' : state.selectedCategory,
+            pages: 'PDF',
+            summary: 'Arquivo PDF local vinculado diretamente ao acervo da Lessa TI.',
+            highlights: ['Arquivo carregado localmente via navegador', 'Disponível para visualização imediata']
+          };
+          state.catalog.unshift(newDoc);
+          state.linkedFiles[newId] = url;
+          createdCount++;
+          lastDocId = newId;
+        }
+      });
+
+      if (lastDocId) {
+        state.selectedDocId = lastDocId;
+      }
+
+      saveCatalog();
+      renderAll();
+
+      if (linkedCount > 0 || createdCount > 0) {
+        showBanner(
+          `Processado: ${linkedCount} arquivo(s) vinculado(s) a itens existentes e ${createdCount} novo(s) adicionado(s) ao acervo.`,
+          'success'
+        );
+      } else {
+        showBanner('Selecione arquivos válidos no formato .PDF.', 'warning');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showBanner(successMsg, 'success');
+      } catch (err) {
+        showBanner('Não foi possível copiar o link automaticamente.', 'warning');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function buildSaleLink(params = {}) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && v !== '') {
+          url.searchParams.set(k, String(v));
+        }
+      });
+      return url.toString();
+    }
+
+    function handleInitialCheckoutParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('pacote') === '1') {
+          window.__openBundlePix();
+          return;
+        }
+        const docParam = params.get('comprar');
+        if (docParam) {
+          const found = state.catalog.find((d) => d.id === docParam || d.fileName.toLowerCase() === docParam.toLowerCase());
+          if (found) {
+            state.selectedDocId = found.id;
+            renderCatalog();
+            renderReader();
+            if (!isDocUnlocked(found.id)) {
+              window.__openDocPix(found.id);
+            }
+          }
+        }
+      } catch (err) {
+        // Ignora parâmetros inválidos
+      }
+    }
+
+    function bindEvents() {
+      if (state.eventsBound) return;
+      state.eventsBound = true;
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && (e.target.closest('.protected-content') || e.target.closest('#catalogContainer'))) {
+          e.preventDefault();
+          showBanner('Menu de contexto desativado para proteger o conteúdo contra cópia ou manipulação.', 'warning');
+        }
+      });
+
+      document.addEventListener('copy', (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag !== 'TEXTAREA' && activeTag !== 'INPUT') {
+          e.preventDefault();
+          showBanner('Cópia direta bloqueada no visualizador protegido da Lessa TI.', 'warning');
+        }
+      });
+
+      document.addEventListener('dragstart', (e) => {
+        if (e.target && e.target.closest('.protected-content')) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const isCtrlOrMeta = e.ctrlKey || e.metaKey;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const isEditingNotes = activeTag === 'TEXTAREA' || activeTag === 'INPUT';
+
+        if (
+          e.key === 'F12' ||
+          (isCtrlOrMeta && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+          (isCtrlOrMeta && ['s', 'p', 'u'].includes(key)) ||
+          (isCtrlOrMeta && key === 'c' && !isEditingNotes)
+        ) {
+          e.preventDefault();
+          showBanner('Ação bloqueada pela proteção contra cópia e manipulação.', 'warning');
+        }
+      });
+
+      window.__openDocPix = (docId) => {
+        const doc = state.catalog.find((d) => d.id === docId);
+        if (!doc) return;
+        openPixModal({
+          type: 'doc',
+          doc,
+          amount: getDocPrice(doc),
+          orderId: 'LTI-' + Math.floor(100000 + Math.random() * 900000)
+        });
+      };
+
+      window.__copyDocSaleLink = (docId) => {
+        const doc = state.catalog.find((d) => d.id === docId);
+        if (!doc) return;
+        const saleUrl = buildSaleLink({ comprar: doc.id });
+        copyTextFallback(saleUrl, `Link de venda direto copiado para "${doc.title}"!`);
+      };
+
+      window.__openBundlePix = () => {
+        if (state.pixUnlocks.bundleUnlocked) {
+          showBanner('O pacote completo já está liberado neste navegador.', 'info');
+          return;
+        }
+        openPixModal({
+          type: 'bundle',
+          doc: null,
+          amount: Number(state.pixConfig.bundlePrice) || 49.90,
+          orderId: 'LTI-BDL-' + Math.floor(10000 + Math.random() * 90000)
+        });
+      };
+
+      $('btnCopyStoreLink').addEventListener('click', () => {
+        const storeUrl = buildSaleLink();
+        copyTextFallback(storeUrl, 'Link principal da vitrine de vendas copiado! Cole no WhatsApp, Instagram ou bio.');
+      });
+
+      $('btnCopyBundleSaleLink').addEventListener('click', () => {
+        const bundleUrl = buildSaleLink({ pacote: '1' });
+        copyTextFallback(bundleUrl, 'Link de checkout direto do Pacote Completo copiado!');
+      });
+
+      $('btnPayBundlePix').addEventListener('click', () => {
+        window.__openBundlePix();
+      });
+
+      $('btnClosePixModal').addEventListener('click', closePixModal);
+      $('btnCancelPixModal').addEventListener('click', closePixModal);
+      $('btnConfirmPixPayment').addEventListener('click', confirmPendingPixPayment);
+
+      $('btnCopyPixCode').addEventListener('click', () => {
+        const code = $('pixPayloadText').value || '';
+        if (!code.trim()) return;
+        const temp = document.createElement('textarea');
+        temp.value = code;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showBanner('Código PIX Copia e Cola copiado para a área de transferência.', 'success');
+        } catch (err) {
+          showBanner('Não foi possível copiar o código PIX automaticamente.', 'warning');
+        }
+        document.body.removeChild(temp);
+      });
+
+      $('btnOpenPixConfig').addEventListener('click', () => {
+        $('cfgPixKey').value = state.pixConfig.pixKey;
+        $('cfgDefaultPrice').value = state.pixConfig.defaultPrice;
+        $('cfgBundlePrice').value = state.pixConfig.bundlePrice;
+        $('pixConfigModal').classList.remove('hidden');
+      });
+
+      $('btnClosePixConfig').addEventListener('click', () => {
+        $('pixConfigModal').classList.add('hidden');
+      });
+
+      $('btnCancelPixConfig').addEventListener('click', () => {
+        $('pixConfigModal').classList.add('hidden');
+      });
+
+      $('pixConfigForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = $('cfgPixKey').value.trim();
+        const defPrice = parseFloat($('cfgDefaultPrice').value);
+        const bdlPrice = parseFloat($('cfgBundlePrice').value);
+
+        if (!key || Number.isNaN(defPrice) || defPrice <= 0 || Number.isNaN(bdlPrice) || bdlPrice <= 0) {
+          showBanner('Preencha uma chave PIX válida e valores maiores que zero.', 'warning');
+          return;
+        }
+
+        state.pixConfig = {
+          pixKey: key,
+          defaultPrice: defPrice,
+          bundlePrice: bdlPrice
+        };
+        savePixConfig();
+        $('pixConfigModal').classList.add('hidden');
+        renderAll();
+        showBanner('Configurações de chave PIX e preços salvas.', 'success');
+      });
+
+      $('btnRevokeAllPix').addEventListener('click', () => {
+        state.pixUnlocks = { bundleUnlocked: false, docIds: [] };
+        savePixUnlocks();
+        $('pixConfigModal').classList.add('hidden');
+        renderAll();
+        showBanner('Todas as liberações PIX foram bloqueadas novamente neste navegador.', 'info');
+      });
+
+      $('btnCloseBanner').addEventListener('click', hideBanner);
+
+      $('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        $('btnClearSearch').classList.toggle('hidden', state.searchQuery.length === 0);
+        renderCatalog();
+      });
+
+      $('btnClearSearch').addEventListener('click', () => {
+        state.searchQuery = '';
+        $('searchInput').value = '';
+        $('btnClearSearch').classList.add('hidden');
+        renderCatalog();
+      });
+
+      $('btnViewGrid').addEventListener('click', () => {
+        state.viewMode = 'grid';
+        $('btnViewGrid').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-navy text-white transition cursor-pointer';
+        $('btnViewList').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-white transition cursor-pointer';
+        renderCatalog();
+      });
+
+      $('btnViewList').addEventListener('click', () => {
+        state.viewMode = 'list';
+        $('btnViewList').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-navy text-white transition cursor-pointer';
+        $('btnViewGrid').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-navy hover:bg-white transition cursor-pointer';
+        renderCatalog();
+      });
+
+      $('btnResetCatalog').addEventListener('click', () => {
+        state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        state.selectedDocId = state.catalog[0]?.id || null;
+        state.selectedCategory = 'Todos';
+        state.searchQuery = '';
+        $('searchInput').value = '';
+        $('btnClearSearch').classList.add('hidden');
+        saveCatalog();
+        renderAll();
+        showBanner('Catálogo restaurado para a lista completa da pasta pdfs_personalizados.', 'info');
+      });
+
+      $('bulkPdfInput').addEventListener('change', (e) => {
+        handleFilesSelection(e.target.files, null);
+        e.target.value = '';
+      });
+
+      $('singlePdfInput').addEventListener('change', (e) => {
+        if (state.selectedDocId) {
+          handleFilesSelection(e.target.files, state.selectedDocId);
+        }
+        e.target.value = '';
+      });
+
+      $('btnLayoutSingle').addEventListener('click', () => {
+        state.readerLayout = 'single';
+        renderReader();
+      });
+
+      $('btnLayoutTwoCol').addEventListener('click', () => {
+        state.readerLayout = 'two-col';
+        renderReader();
+      });
+
+      $('btnZoomIn').addEventListener('click', () => {
+        state.zoom = Math.min(1.5, Number((state.zoom + 0.1).toFixed(2)));
+        applyZoomStyle();
+      });
+
+      $('btnZoomOut').addEventListener('click', () => {
+        state.zoom = Math.max(0.7, Number((state.zoom - 0.1).toFixed(2)));
+        applyZoomStyle();
+      });
+
+      $('btnZoomReset').addEventListener('click', () => {
+        state.zoom = 1;
+        applyZoomStyle();
+      });
+
+      $('techNotesArea').addEventListener('input', (e) => {
+        if (!state.selectedDocId) return;
+        state.notes[state.selectedDocId] = e.target.value;
+        saveNotes();
+        const filtered = getFilteredDocs();
+        updateStats(filtered);
+      });
+
+      $('btnCopyNotes').addEventListener('click', () => {
+        const text = $('techNotesArea').value || '';
+        if (!text.trim()) {
+          showBanner('Não há notas preenchidas para copiar.', 'warning');
+          return;
+        }
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showBanner('Notas técnicas copiadas para a área de transferência.', 'success');
+        } catch (err) {
+          showBanner('Não foi possível copiar automaticamente.', 'warning');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      $('btnDeleteDoc').addEventListener('click', () => {
+        if (!state.selectedDocId) return;
+        const idx = state.catalog.findIndex((d) => d.id === state.selectedDocId);
+        if (idx === -1) return;
+
+        const removed = state.catalog[idx];
+        if (state.linkedFiles[removed.id]) {
+          URL.revokeObjectURL(state.linkedFiles[removed.id]);
+          delete state.linkedFiles[removed.id];
+        }
+        state.catalog.splice(idx, 1);
+        state.selectedDocId = state.catalog[0]?.id || null;
+        saveCatalog();
+        renderAll();
+        showBanner(`"${removed.title}" foi removido do catálogo.`, 'info');
+      });
+
+      $('btnOpenAddModal').addEventListener('click', () => {
+        $('addDocModal').classList.remove('hidden');
+        $('newDocTitle').focus();
+      });
+
+      $('btnCloseAddModal').addEventListener('click', () => {
+        $('addDocModal').classList.add('hidden');
+      });
+
+      $('btnCancelAddModal').addEventListener('click', () => {
+        $('addDocModal').classList.add('hidden');
+      });
+
+      $('addDocForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = $('newDocTitle').value.trim();
+        let fileName = $('newDocFile').value.trim();
+        const category = $('newDocCategory').value;
+        const summary = $('newDocSummary').value.trim();
+
+        if (!title || !fileName || !summary) return;
+        if (!fileName.toLowerCase().endsWith('.pdf')) {
+          fileName += '.pdf';
+        }
+
+        const newId = 'doc-' + Date.now();
+        const newDoc = {
+          id: newId,
+          title,
+          fileName,
+          category,
+          pages: 20,
+          summary,
+          highlights: ['Item adicionado manualmente ao acervo', 'Pronto para vincular arquivo PDF local']
+        };
+
+        state.catalog.unshift(newDoc);
+        state.selectedDocId = newId;
+        saveCatalog();
+        $('addDocForm').reset();
+        $('addDocModal').classList.add('hidden');
+        renderAll();
+        showBanner(`"${title}" adicionado ao acervo com sucesso.`, 'success');
+      });
+    }
+
+    function renderAll() {
+      try {
+        renderCategoryButtons();
+        renderCatalog();
+        renderReader();
+      } catch (err) {
+        console.error('Erro ao renderizar aplicativo:', err);
+        showBanner('Ocorreu um problema visual ao carregar os componentes. Recarregue a página se necessário.', 'warning');
+      }
+    }
+
+    function bootApp() {
+      if (state.booted) return;
+      state.booted = true;
+      loadState();
+      bindEvents();
+      renderAll();
+      handleInitialCheckoutParams();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
